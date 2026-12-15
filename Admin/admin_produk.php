@@ -1,14 +1,4 @@
 <?php
-// =====================================================================
-// admin_produk.php — ADMIN melihat SEMUA produk dari semua penjual.
-// Aksi admin untuk produk bermasalah:
-//   nonaktifkan / aktifkan : produk hilang/tampil lagi di katalog
-//   hapus                  : produk yang belum pernah dipesan dihapus
-//                            permanen; yang sudah pernah dipesan hanya
-//                            dinonaktifkan supaya riwayat pesanan aman
-//                            (aturan yang sama seperti di penjual).
-// Pencarian nama produk lewat ?q=... seperti di halaman Home.
-// =====================================================================
 require_once __DIR__ . '/../Koneksi/koneksi.php';
 require_once __DIR__ . '/../functions.php';
 

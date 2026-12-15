@@ -1,12 +1,4 @@
 <?php
-// =====================================================================
-// admin_dashboard.php — halaman utama ADMIN (ringkasan toko).
-// Isinya hanya laporan hitungan (COUNT/SUM), tidak mengubah data.
-// Admin mengelola data lewat halaman lain:
-//   admin_user.php    -> kelola penjual & semua user
-//   admin_produk.php  -> semua produk (nonaktifkan / hapus)
-//   admin_pesanan.php -> semua pesanan   (batalkan / hapus yang aman)
-// =====================================================================
 require_once __DIR__ . '/../Koneksi/koneksi.php';
 require_once __DIR__ . '/../functions.php';
 

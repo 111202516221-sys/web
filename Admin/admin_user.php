@@ -1,19 +1,4 @@
 <?php
-// =====================================================================
-// admin_user.php — ADMIN mengelola data PENJUAL dan semua user.
-// Aksi yang tersedia:
-//   nonaktifkan / aktifkan lagi : akun ditandai aktif = 0 / 1.
-//                                  Cara AMAN untuk "menghapus" penjual
-//                                  bermasalah tanpa merusak riwayat.
-//   hapus permanen              : hanya boleh untuk akun yang bersih
-//                                  (bukan admin, bukan diri sendiri,
-//                                  tidak punya produk & pesanan).
-//                                  Kalau masih punya riwayat, hapus
-//                                  DITOLAK dan admin disarankan memakai
-//                                  nonaktifkan. Ini pengaman dari
-//                                  foreign key RESTRICT di database.
-// Filter role lewat URL: ?role=penjual / pembeli / admin
-// =====================================================================
 require_once __DIR__ . '/../Koneksi/koneksi.php';
 require_once __DIR__ . '/../functions.php';
 
@@ -206,9 +191,4 @@ include __DIR__ . '/../Navbar/header.php';
   </div>
 </div>
 
-<p class="text-muted small mt-3">
-  Keterangan: akun dengan produk/pesanan tidak bisa dihapus permanen demi menjaga
-  riwayat transaksi. Untuk penjual bermasalah, gunakan <strong>Nonaktifkan</strong> —
-  produknya otomatis disembunyikan dari katalog dan penjual tidak bisa login.
-</p>
 <?php include __DIR__ . '/../Navbar/footer.php'; ?>

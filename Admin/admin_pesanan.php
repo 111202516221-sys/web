@@ -1,16 +1,4 @@
 <?php
-// =====================================================================
-// admin_pesanan.php — ADMIN melihat SEMUA pesanan (pembeli & penjual).
-// Aksi admin untuk pesanan bermasalah:
-//   batalkan : status apa pun kecuali selesai/dibatalkan bisa
-//              dibatalkan admin. Kalau pesanan sudah dibayar,
-//              stok barang otomatis dikembalikan.
-//   hapus    : HANYA pesanan yang belum pernah dibayar berhasil
-//              (menunggu_pembayaran / pembayaran_gagal / dibatalkan
-//              tanpa pembayaran berhasil). Pesanan yang sudah ada
-//              uangnya tidak boleh hilang dari sistem.
-// Filter status lewat dropdown (?status=...).
-// =====================================================================
 require_once __DIR__ . '/../Koneksi/koneksi.php';
 require_once __DIR__ . '/../functions.php';
 
