@@ -6,6 +6,10 @@
 // login; pengunjung lain cukup membuka detail produk.
 // Pencarian: ketik kata kunci di kotak search (query-string ?q=...).
 // =====================================================================
+// Aset banner produk (hanya dipakai halaman ini).
+$extraCss = 'assets/banner_produk.css';
+$extraJs  = 'assets/banner_produk.js';
+
 require_once __DIR__ . '/koneksi.php';
 require_once __DIR__ . '/functions.php';
 
@@ -39,9 +43,7 @@ $produks = $stmt->fetchAll();
 include __DIR__ . '/header.php';
 ?>
 <!-- ===================== HERO / JUDUL ===================== -->
-<div class="p-4 mb-4 bg-white rounded shadow-sm text-center">
-  <h1 class="fw-bold"><i class="bi bi-shop"></i> Selamat Datang di Toko Online</h1>
-  <p class="text-muted mb-3">Lihat katalog dulu bebas, login hanya perlu saat membeli.</p>
+<div class="p-3 mb-3 bg-white rounded shadow-sm text-center">
 
   <!-- Form pencarian: method GET agar kata kunci terlihat di URL (?q=...) -->
   <form method="get" class="d-flex justify-content-center">
@@ -52,6 +54,8 @@ include __DIR__ . '/header.php';
     </div>
   </form>
 </div>
+
+<?php include __DIR__ . '/banner_produk.php'; ?>
 
 <!-- ===================== GRID PRODUK ===================== -->
 <?php if (!$produks): ?>

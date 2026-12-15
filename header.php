@@ -24,8 +24,11 @@ if ($user && $user['role'] === 'pembeli' && isset($pdo)) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= e($pageTitle) ?> — Toko Online</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-</head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <?php if (!empty($extraCss)): ?>
+    <link href="<?= htmlspecialchars((string)$extraCss, ENT_QUOTES, 'UTF-8') ?>" rel="stylesheet">
+    <?php endif; ?>
+  </head>
 <body class="bg-light">
 
 <!-- ===================== NAVBAR ===================== -->
@@ -42,9 +45,9 @@ if ($user && $user['role'] === 'pembeli' && isset($pdo)) {
 
     <div class="collapse navbar-collapse" id="navbarUtama">
       <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-        <li class="nav-item">
+        <!-- <li class="nav-item">
           <a class="nav-link" href="index.php">Home / Katalog</a>
-        </li>
+        </li> -->
 
         <?php if ($user && $user['role'] === 'pembeli'): ?>
           <!-- Menu khusus PEMBELI -->
