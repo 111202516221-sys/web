@@ -25,7 +25,7 @@ $banners = $pdo->query(
 )->fetchAll();
 ?>
 
-<h1 id="bannerProdukJudul" class="banner-produk__title">Produk unggulan</h1>
+<h1 id="bannerProdukJudul" class="banner-produk__title text-center">Produk unggulan</h1>
 
 <?php if (!$banners): ?>
   <div class="alert alert-light border mb-0" role="status">

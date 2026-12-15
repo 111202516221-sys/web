@@ -44,7 +44,7 @@ include __DIR__ . '/header.php';
 ?>
 <!-- ===================== HERO / JUDUL ===================== -->
 <div class="p-3 mb-3 bg-white rounded shadow-sm text-center">
-
+<h1 class="text-center p-4 mb-3">Selamat Berbelanja di Toko Online</h1>
   <!-- Form pencarian: method GET agar kata kunci terlihat di URL (?q=...) -->
   <form method="get" class="d-flex justify-content-center">
     <div class="input-group" style="max-width: 520px;">
@@ -55,7 +55,9 @@ include __DIR__ . '/header.php';
   </form>
 </div>
 
-<?php include __DIR__ . '/banner_produk.php'; ?>
+<?php if ($q === ''): ?>
+  <?php include __DIR__ . '/banner_produk.php'; ?>
+<?php endif; ?>
 
 <!-- ===================== GRID PRODUK ===================== -->
 <?php if (!$produks): ?>
