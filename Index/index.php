@@ -6,8 +6,8 @@
 // login; pengunjung lain cukup membuka detail produk.
 // Pencarian: ketik kata kunci di kotak search (query-string ?q=...).
 // =====================================================================
-require_once __DIR__ . '/koneksi.php';
-require_once __DIR__ . '/functions.php';
+require_once __DIR__ . '/../Koneksi/koneksi.php';
+require_once __DIR__ . '/../functions.php';
 
 $pageTitle = 'Home';
 
@@ -36,7 +36,7 @@ $stmt = $pdo->prepare($sql);
 $stmt->execute($params);
 $produks = $stmt->fetchAll();
 
-include __DIR__ . '/header.php';
+include __DIR__ . '/../Navbar/header.php';
 ?>
 <!-- ===================== HERO / JUDUL ===================== -->
 <div class="p-4 mb-4 bg-white rounded shadow-sm text-center">
@@ -116,4 +116,4 @@ include __DIR__ . '/header.php';
   </div>
 <?php endif; ?>
 
-<?php include __DIR__ . '/footer.php'; ?>
+<?php include __DIR__ . '/../Navbar/footer.php'; ?>

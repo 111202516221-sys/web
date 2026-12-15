@@ -9,8 +9,7 @@
 
 <footer class="border-top py-4 mt-4 bg-white">
   <div class="container text-center text-muted small">
-    Toko Online &copy; <?= date('Y') ?> — Project belajar PHP + MySQL.
-    File lama Daily Journal tersimpan aman di folder <code>_arsip_daily_journal/</code>.
+    Toko Online &copy; <?= date('Y') ?>
   </div>
 </footer>
 

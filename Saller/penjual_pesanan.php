@@ -12,8 +12,8 @@
 // supaya pesanan tidak bisa "dilompati" statusnya. Contohnya tombol
 // kirim hanya jalan bila status sekarang benar-benar "disiapkan".
 // =====================================================================
-require_once __DIR__ . '/koneksi.php';
-require_once __DIR__ . '/functions.php';
+require_once __DIR__ . '/../Koneksi/koneksi.php';
+require_once __DIR__ . '/../functions.php';
 
 require_role(['penjual']); // halaman khusus penjual
 $pageTitle = 'Pesanan Masuk';
@@ -127,7 +127,7 @@ foreach ($pesanans as $pesanan) {
     $itemsPerPesanan[(int)$pesanan['id']] = $stmtItem->fetchAll();
 }
 
-include __DIR__ . '/header.php';
+include __DIR__ . '/../Navbar/header.php';
 ?>
 <!-- ===================== PESANAN MASUK ===================== -->
 <h2 class="mb-3"><i class="bi bi-inbox"></i> Pesanan Masuk</h2>
@@ -238,4 +238,4 @@ include __DIR__ . '/header.php';
   <?php endforeach; ?>
 <?php endif; ?>
 
-<?php include __DIR__ . '/footer.php'; ?>
+<?php include __DIR__ . '/../Navbar/footer.php'; ?>

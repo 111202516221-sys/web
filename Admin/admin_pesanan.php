@@ -11,8 +11,8 @@
 //              uangnya tidak boleh hilang dari sistem.
 // Filter status lewat dropdown (?status=...).
 // =====================================================================
-require_once __DIR__ . '/koneksi.php';
-require_once __DIR__ . '/functions.php';
+require_once __DIR__ . '/../Koneksi/koneksi.php';
+require_once __DIR__ . '/../functions.php';
 
 require_role(['admin']); // halaman khusus admin
 $pageTitle = 'Semua Pesanan';
@@ -122,7 +122,7 @@ foreach ($pesanans as $pesanan) {
     $itemsPerPesanan[(int)$pesanan['id']] = $stmtItem->fetchAll();
 }
 
-include __DIR__ . '/header.php';
+include __DIR__ . '/../Navbar/header.php';
 ?>
 <!-- ===================== SEMUA PESANAN ===================== -->
 <h2 class="mb-3"><i class="bi bi-receipt"></i> Semua Pesanan</h2>
@@ -202,4 +202,4 @@ include __DIR__ . '/header.php';
   <?php endforeach; ?>
 <?php endif; ?>
 
-<?php include __DIR__ . '/footer.php'; ?>
+<?php include __DIR__ . '/../Navbar/footer.php'; ?>

@@ -9,7 +9,7 @@
 // bisa melayani 3 peran sekaligus.
 // =====================================================================
 require_once __DIR__ . '/koneksi.php';
-require_once __DIR__ . '/functions.php';
+require_once __DIR__ . '/../functions.php';
 
 // Sudah login? Langsung ke dashboard.
 if (current_user()) {
@@ -62,7 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-include __DIR__ . '/header.php';
+include __DIR__ . '/../Navbar/header.php';
 ?>
 <!-- ===================== FORM LOGIN ===================== -->
 <div class="row justify-content-center">
@@ -107,4 +107,4 @@ include __DIR__ . '/header.php';
     </div>
   </div>
 </div>
-<?php include __DIR__ . '/footer.php'; ?>
+<?php include __DIR__ . '/../Navbar/footer.php'; ?>

@@ -7,8 +7,8 @@
 //   admin_produk.php  -> semua produk (nonaktifkan / hapus)
 //   admin_pesanan.php -> semua pesanan   (batalkan / hapus yang aman)
 // =====================================================================
-require_once __DIR__ . '/koneksi.php';
-require_once __DIR__ . '/functions.php';
+require_once __DIR__ . '/../Koneksi/koneksi.php';
+require_once __DIR__ . '/../functions.php';
 
 require_role(['admin']); // halaman khusus admin
 $pageTitle = 'Dashboard Admin';
@@ -25,10 +25,10 @@ function hitung_satu(PDO $pdo, string $sql, array $params = []): int
     return (int)$stmt->fetchColumn();
 }
 
-$jumlahPembeli  = hitung_satu($pdo, "SELECT COUNT(*) FROM users WHERE role = 'pembeli'");
-$jumlahPenjual  = hitung_satu($pdo, "SELECT COUNT(*) FROM users WHERE role = 'penjual'");
-$jumlahProduk   = hitung_satu($pdo, 'SELECT COUNT(*) FROM produk WHERE aktif = 1');
-$jumlahPesanan  = hitung_satu($pdo, 'SELECT COUNT(*) FROM pesanan');
+  $jumlahPembeli  = hitung_satu($pdo, "SELECT COUNT(*) FROM users WHERE role = 'pembeli'");
+  $jumlahPenjual  = hitung_satu($pdo, "SELECT COUNT(*) FROM users WHERE role = 'penjual'");
+  $jumlahProduk   = hitung_satu($pdo, 'SELECT COUNT(*) FROM produk WHERE aktif = 1');
+  $jumlahPesanan  = hitung_satu($pdo, 'SELECT COUNT(*) FROM pesanan');
 
 // Pendapatan hanya dari pesanan yang SUDAH dibayar berhasil
 // (status menunggu_pengiriman ke atas), bukan yang belum/gagal bayar.
@@ -45,7 +45,7 @@ foreach ($stmt->fetchAll() as $row) {
     $perStatus[$row['status']] = (int)$row['jumlah'];
 }
 
-include __DIR__ . '/header.php';
+include __DIR__ . '/../Navbar/header.php';
 ?>
 <!-- ===================== KARTU RINGKASAN ===================== -->
 <h2 class="mb-3"><i class="bi bi-speedometer2"></i> Dashboard Admin</h2>
@@ -97,4 +97,4 @@ include __DIR__ . '/header.php';
   </div>
 </div>
 
-<?php include __DIR__ . '/footer.php'; ?>
+<?php include __DIR__ . '/../Navbar/footer.php'; ?>

@@ -10,8 +10,8 @@
 // Setiap query SELALU memakai WHERE pembeli_id = ? milik user login,
 // agar pembeli tidak bisa mengubah pesanan orang lain.
 // =====================================================================
-require_once __DIR__ . '/koneksi.php';
-require_once __DIR__ . '/functions.php';
+require_once __DIR__ . '/../Koneksi/koneksi.php';
+require_once __DIR__ . '/../functions.php';
 
 require_role(['pembeli']); // halaman khusus pembeli
 $pageTitle = 'Pesanan Saya';
@@ -81,14 +81,14 @@ foreach ($pesanans as $pesanan) {
     $itemsPerPesanan[(int)$pesanan['id']] = $stmtItem->fetchAll();
 }
 
-include __DIR__ . '/header.php';
+include __DIR__ . '/../Navbar/header.php';
 ?>
 <!-- ===================== DAFTAR PESANAN SAYA ===================== -->
 <h2 class="mb-3"><i class="bi bi-bag-check"></i> Pesanan Saya</h2>
 
 <?php if (!$pesanans): ?>
   <div class="alert alert-warning text-center">
-    Belum ada pesanan. <a class="alert-link" href="index.php">Mulai belanja di katalog</a>
+    Belum ada pesanan. <a class="alert-link" href="Index/index.php">Mulai belanja di katalog</a>
   </div>
 <?php else: ?>
   <?php foreach ($pesanans as $pesanan): ?>
@@ -159,4 +159,4 @@ include __DIR__ . '/header.php';
   <?php endforeach; ?>
 <?php endif; ?>
 
-<?php include __DIR__ . '/footer.php'; ?>
+<?php include __DIR__ . '/../Navbar/footer.php'; ?>

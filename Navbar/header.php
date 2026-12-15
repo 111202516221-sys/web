@@ -31,7 +31,7 @@ if ($user && $user['role'] === 'pembeli' && isset($pdo)) {
 <!-- ===================== NAVBAR ===================== -->
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
   <div class="container">
-    <a class="navbar-brand fw-bold" href="index.php">
+<a class="navbar-brand fw-bold" href="/web/Index/index.php">
       <i class="bi bi-shop"></i> Toko Online
     </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
@@ -43,13 +43,13 @@ if ($user && $user['role'] === 'pembeli' && isset($pdo)) {
     <div class="collapse navbar-collapse" id="navbarUtama">
       <ul class="navbar-nav me-auto mb-2 mb-lg-0">
         <li class="nav-item">
-          <a class="nav-link" href="index.php">Home / Katalog</a>
+<a class="nav-link" href="/web/Index/index.php">Home</a>
         </li>
 
         <?php if ($user && $user['role'] === 'pembeli'): ?>
           <!-- Menu khusus PEMBELI -->
           <li class="nav-item">
-            <a class="nav-link" href="keranjang.php">
+<a class="nav-link" href="/web/Index/keranjang.php">
               <i class="bi bi-cart"></i> Keranjang
               <?php if ($keranjangCount > 0): ?>
                 <span class="badge bg-danger"><?= $keranjangCount ?></span>
@@ -57,7 +57,7 @@ if ($user && $user['role'] === 'pembeli' && isset($pdo)) {
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="pesanan_saya.php">
+<a class="nav-link" href="/web/Saller/pesanan_saya.php">
               <i class="bi bi-bag-check"></i> Pesanan Saya
             </a>
           </li>
@@ -66,36 +66,36 @@ if ($user && $user['role'] === 'pembeli' && isset($pdo)) {
         <?php if ($user && $user['role'] === 'penjual'): ?>
           <!-- Menu khusus PENJUAL -->
           <li class="nav-item">
-            <a class="nav-link" href="penjual_produk.php">
+<a class="nav-link" href="/web/Saller/penjual_produk.php">
               <i class="bi bi-box-seam"></i> Produk Saya
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="penjual_pesanan.php">
+<a class="nav-link" href="/web/Saller/penjual_pesanan.php">
               <i class="bi bi-inbox"></i> Pesanan Masuk
             </a>
           </li>
         <?php endif; ?>
 
+<!-- Menu khusus ADMIN -->
         <?php if ($user && $user['role'] === 'admin'): ?>
-          <!-- Menu khusus ADMIN -->
           <li class="nav-item">
-            <a class="nav-link" href="admin_dashboard.php">
+<a class="nav-link" href="/web/Admin/admin_dashboard.php">
               <i class="bi bi-speedometer2"></i> Dashboard Admin
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="admin_user.php">
+<a class="nav-link" href="/web/Admin/admin_user.php">
               <i class="bi bi-people"></i> Kelola Penjual &amp; User
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="admin_produk.php">
+<a class="nav-link" href="/web/Admin/admin_produk.php">
               <i class="bi bi-box-seam"></i> Semua Produk
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="admin_pesanan.php">
+<a class="nav-link" href="/web/Admin/admin_pesanan.php">
               <i class="bi bi-receipt"></i> Semua Pesanan
             </a>
           </li>
@@ -109,16 +109,16 @@ if ($user && $user['role'] === 'pembeli' && isset($pdo)) {
             <span class="badge bg-secondary text-capitalize"><?= e($user['role']) ?></span>
           </li>
           <li class="nav-item">
-            <a class="btn btn-outline-light btn-sm" href="logout.php">
+<a class="btn btn-outline-light btn-sm" href="/web/Koneksi/logout.php">
               <i class="bi bi-box-arrow-right"></i> Logout
             </a>
           </li>
         <?php else: ?>
           <li class="nav-item me-2">
-            <a class="nav-link" href="login.php">Login</a>
+<a class="nav-link" href="/web/Koneksi/login.php">Login</a>
           </li>
           <li class="nav-item">
-            <a class="btn btn-primary btn-sm" href="register.php">Daftar</a>
+<a class="btn btn-primary btn-sm" href="/web/Index/register.php">Daftar</a>
           </li>
         <?php endif; ?>
       </ul>

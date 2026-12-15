@@ -10,7 +10,7 @@
 // di switch bawah ini saja — tempatnya memang disengaja satu di sini.
 // =====================================================================
 require_once __DIR__ . '/koneksi.php';
-require_once __DIR__ . '/functions.php';
+require_once __DIR__ . '/../functions.php';
 
 require_login(); // belum login -> dilempar ke login.php
 

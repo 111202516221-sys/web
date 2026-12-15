@@ -14,8 +14,8 @@
 // dan disimpan ke folder img/produk/. Kalau tidak upload gambar,
 // produk tetap bisa disimpan (gambar = NULL, tampil placeholder).
 // =====================================================================
-require_once __DIR__ . '/koneksi.php';
-require_once __DIR__ . '/functions.php';
+require_once __DIR__ . '/../Koneksi/koneksi.php';
+require_once __DIR__ . '/../functions.php';
 
 require_role(['penjual']); // halaman khusus penjual
 $pageTitle = 'Produk Saya';
@@ -166,7 +166,7 @@ $stmt = $pdo->prepare('SELECT * FROM produk WHERE penjual_id = ? ORDER BY create
 $stmt->execute([$penjualId]);
 $produks = $stmt->fetchAll();
 
-include __DIR__ . '/header.php';
+include __DIR__ . '/../Navbar/header.php';
 ?>
 <!-- ===================== FORM TAMBAH / EDIT ===================== -->
 <h2 class="mb-3"><i class="bi bi-box-seam"></i> Produk Saya</h2>
@@ -294,4 +294,4 @@ include __DIR__ . '/header.php';
   </div>
 </div>
 
-<?php include __DIR__ . '/footer.php'; ?>
+<?php include __DIR__ . '/../Navbar/footer.php'; ?>

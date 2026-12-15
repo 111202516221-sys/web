@@ -6,8 +6,8 @@
 // Admin hanya dibuat manual lewat database.sql, supaya sembarang
 // orang tidak bisa mendaftarkan diri jadi admin.
 // =====================================================================
-require_once __DIR__ . '/koneksi.php';
-require_once __DIR__ . '/functions.php';
+require_once __DIR__ . '/../Koneksi/koneksi.php';
+require_once __DIR__ . '/../functions.php';
 
 // Kalau sudah login, tidak perlu daftar lagi.
 if (current_user()) {
@@ -84,7 +84,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-include __DIR__ . '/header.php';
+include __DIR__ . '/../Navbar/header.php';
 ?>
 <!-- ===================== FORM DAFTAR ===================== -->
 <div class="row justify-content-center">
@@ -153,4 +153,4 @@ include __DIR__ . '/header.php';
     </div>
   </div>
 </div>
-<?php include __DIR__ . '/footer.php'; ?>
+<?php include __DIR__ . '/../Navbar/footer.php'; ?>

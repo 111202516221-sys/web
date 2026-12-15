@@ -13,8 +13,8 @@
 // Stok BELUM dikurangi di sini; stok dikurangi saat pembayaran
 // berhasil (lihat pembayaran.php) karena pembayaran bisa saja gagal.
 // =====================================================================
-require_once __DIR__ . '/koneksi.php';
-require_once __DIR__ . '/functions.php';
+require_once __DIR__ . '/../Koneksi/koneksi.php';
+require_once __DIR__ . '/../functions.php';
 
 require_role(['pembeli']); // halaman khusus pembeli
 $pageTitle = 'Checkout';
@@ -140,7 +140,7 @@ foreach ($items as $item) {
     $total += (int)$item['harga'] * (int)$item['jumlah'];
 }
 
-include __DIR__ . '/header.php';
+include __DIR__ . '/../Navbar/header.php';
 ?>
 <!-- ===================== RINGKASAN & FORM CHECKOUT ===================== -->
 <h2 class="mb-3"><i class="bi bi-bag-check"></i> Checkout</h2>
@@ -198,4 +198,4 @@ include __DIR__ . '/header.php';
   </div>
 <?php endif; ?>
 
-<?php include __DIR__ . '/footer.php'; ?>
+<?php include __DIR__ . '/../Navbar/footer.php'; ?>

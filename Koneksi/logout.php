@@ -16,5 +16,5 @@ session_destroy();
 session_start();
 flash('success', 'Anda sudah logout. Sampai jumpa!');
 
-header('Location: index.php');
+header('Location: Index/index.php');
 exit;

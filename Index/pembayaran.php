@@ -16,8 +16,8 @@
 // Kalau nanti mau pakai gateway asli, ganti isi "Bagian 1" di bawah
 // dengan memanggil API gateway; sisanya (status & stok) tetap sama.
 // =====================================================================
-require_once __DIR__ . '/koneksi.php';
-require_once __DIR__ . '/functions.php';
+require_once __DIR__ . '/../Koneksi/koneksi.php';
+require_once __DIR__ . '/../functions.php';
 
 require_role(['pembeli']); // halaman khusus pembeli
 $pageTitle = 'Pembayaran';
@@ -150,7 +150,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-include __DIR__ . '/header.php';
+include __DIR__ . '/../Navbar/header.php';
 $labelStatus = status_label($pesanan['status']);
 ?>
 <!-- ===================== HALAMAN BAYAR ===================== -->
@@ -225,4 +225,4 @@ $labelStatus = status_label($pesanan['status']);
   </div>
 </div>
 
-<?php include __DIR__ . '/footer.php'; ?>
+<?php include __DIR__ . '/../Navbar/footer.php'; ?>

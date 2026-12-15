@@ -14,8 +14,8 @@
 //                                  foreign key RESTRICT di database.
 // Filter role lewat URL: ?role=penjual / pembeli / admin
 // =====================================================================
-require_once __DIR__ . '/koneksi.php';
-require_once __DIR__ . '/functions.php';
+require_once __DIR__ . '/../Koneksi/koneksi.php';
+require_once __DIR__ . '/../functions.php';
 
 require_role(['admin']); // halaman khusus admin
 $pageTitle = 'Kelola User';
@@ -26,32 +26,32 @@ $adminId = (int)$_SESSION['user']['id'];
 // ---------------------------------------------------------------------
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
-    $aksi   = (string)($_POST['aksi'] ?? '');
-    $userId = (int)($_POST['user_id'] ?? 0);
+      $aksi   = (string)($_POST['aksi'] ?? '');
+      $userId = (int)($_POST['user_id'] ?? 0);
 
     // Cari user target lebih dulu untuk semua pengecekan pengaman.
-    $stmt = $pdo->prepare('SELECT * FROM users WHERE id = ?');
-    $stmt->execute([$userId]);
-    $target = $stmt->fetch();
+      $stmt = $pdo->prepare('SELECT * FROM users WHERE id = ?');
+      $stmt->execute([$userId]);
+      $target = $stmt->fetch();
 
-    if (!$target) {
+    if (!$target){
         flash('danger', 'User tidak ditemukan.');
         redirect('admin_user.php');
     }
 
     // PENGAMAN 1: admin tidak boleh menonaktifkan/menghapus dirinya sendiri.
-    if ($userId === $adminId) {
+    if ($userId === $adminId){
         flash('danger', 'Anda tidak bisa mengubah akun Anda sendiri dari halaman ini.');
         redirect('admin_user.php');
     }
 
     // PENGAMAN 2: akun admin lain juga tidak disentuh dari halaman ini.
-    if ($target['role'] === 'admin') {
+    if ($target['role'] === 'admin'){
         flash('danger', 'Akun admin tidak bisa dinonaktifkan/dihapus dari halaman ini.');
         redirect('admin_user.php');
     }
 
-    if ($aksi === 'toggle_aktif') {
+    if ($aksi === 'toggle_aktif'){
         $aktifBaru = (int)$target['aktif'] === 1 ? 0 : 1;
 
         $pdo->beginTransaction();
@@ -61,10 +61,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // Kalau penjual dinonaktifkan, produk-produknya ikut disembunyikan
         // dari katalog. Kalau diaktifkan lagi, produk dibiarkan apa adanya
         // (penjual bisa mengaktifkan sendiri produk yang memang diinginkan).
-        if ($target['role'] === 'penjual' && $aktifBaru === 0) {
+        if ($target['role'] === 'penjual' && $aktifBaru === 0){
             $updProduk = $pdo->prepare('UPDATE produk SET aktif = 0 WHERE penjual_id = ?');
             $updProduk->execute([$userId]);
         }
+
         $pdo->commit();
 
         flash('success', 'Akun ' . $target['username'] . ($aktifBaru === 1 ? ' diaktifkan kembali.' : ' dinonaktifkan.'));
@@ -92,7 +93,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             );
             redirect('admin_user.php');
         }
-
+        
         // Bersih -> aman dihapus permanen (isi keranjangnya ikut terhapus
         // otomatis oleh database lewat ON DELETE CASCADE).
         $del = $pdo->prepare('DELETE FROM users WHERE id = ?');
@@ -130,7 +131,7 @@ $stmt = $pdo->prepare($sql);
 $stmt->execute($params);
 $users = $stmt->fetchAll();
 
-include __DIR__ . '/header.php';
+include __DIR__ . '/../Navbar/header.php';
 ?>
 <!-- ===================== DAFTAR USER ===================== -->
 <h2 class="mb-3"><i class="bi bi-people"></i> Kelola Penjual &amp; User</h2>
@@ -210,4 +211,4 @@ include __DIR__ . '/header.php';
   riwayat transaksi. Untuk penjual bermasalah, gunakan <strong>Nonaktifkan</strong> —
   produknya otomatis disembunyikan dari katalog dan penjual tidak bisa login.
 </p>
-<?php include __DIR__ . '/footer.php'; ?>
+<?php include __DIR__ . '/../Navbar/footer.php'; ?>
