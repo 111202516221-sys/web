@@ -115,7 +115,7 @@ function require_login(): void
 {
     if (!current_user()) {
         flash('warning', 'Silakan login dulu untuk melanjutkan.');
-        redirect('login.php');
+        redirect('/web/Koneksi/login.php');
     }
 }
 
@@ -124,7 +124,7 @@ function require_role(array $roles): void
     require_login();
     if (!in_array($_SESSION['user']['role'], $roles, true)) {
         flash('danger', 'Halaman itu khusus untuk: ' . implode(', ', $roles) . '.');
-        redirect('dashboard.php');
+        redirect('/web/Koneksi/dashboard.php');
     }
 }
 
