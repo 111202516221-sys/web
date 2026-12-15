@@ -1,31 +1,13 @@
 <?php
-// =====================================================================
-// penjual_produk.php — halaman PRODUK SAYA milik penjual (CRUD).
-//   Create : isi form atas -> Simpan = produk baru
-//   Read   : tabel daftar produk sendiri di bawah
-//   Update : klik "Edit" -> form yang sama terisi -> Simpan berubah
-//   Delete : tombol hapus (dengan pengaman, lihat bagian hapus)
-//
-// SEMUA query di sini dibatasi WHERE penjual_id = ? milik penjual yang
-// login. Artinya penjual tidak bisa mengubah/menghapus produk penjual
-// lain walau menebak nomor id produknya.
-//
-// Upload gambar: hanya JPG/PNG/WebP, maks 2 MB, nama file dibuat acak
-// dan disimpan ke folder img/produk/. Kalau tidak upload gambar,
-// produk tetap bisa disimpan (gambar = NULL, tampil placeholder).
-// =====================================================================
+
 require_once __DIR__ . '/../Koneksi/koneksi.php';
 require_once __DIR__ . '/../functions.php';
 
 require_role(['penjual']); // halaman khusus penjual
 $pageTitle = 'Produk Saya';
 $penjualId = (int)$_SESSION['user']['id'];
+$maksGambarMb = 20;
 
-// ---------------------------------------------------------------------
-// Fungsi lokal: proses file gambar yang diupload.
-// Mengembalikan nama file tersimpan, atau null kalau tidak ada file.
-// Melempar RuntimeException dengan pesan ramah kalau file ditolak.
-// ---------------------------------------------------------------------
 function proses_upload_gambar(): ?string
 {
     $file = $_FILES['gambar'] ?? null;
@@ -37,8 +19,9 @@ function proses_upload_gambar(): ?string
     if ($file['error'] !== UPLOAD_ERR_OK) {
         throw new RuntimeException('Upload gambar gagal. Coba file lain.');
     }
-    if ($file['size'] > 2 * 1024 * 1024) { // maks 2 MB
-        throw new RuntimeException('Ukuran gambar melebihi 2 MB.');
+    global $maksGambarMb;
+    if ($file['size'] > $maksGambarMb * 1024 * 1024) {
+        throw new RuntimeException('Ukuran gambar melebihi ' . $maksGambarMb . ' MB.');
     }
 
     // Periksa tipe asli file (bukan hanya ekstensi) dengan mime_content_type.
@@ -50,7 +33,11 @@ function proses_upload_gambar(): ?string
 
     // Nama file acak supaya tidak bentrok & tidak bisa ditebak orang lain.
     $namaBaru = bin2hex(random_bytes(8)) . '.' . $tipeDiizinkan[$mime];
-    $tujuan = __DIR__ . '/img/produk/' . $namaBaru;
+    $folderUpload = __DIR__ . '/../img/produk';
+    if (!is_dir($folderUpload) && !mkdir($folderUpload, 0755, true)) {
+        throw new RuntimeException('Folder penyimpanan gambar tidak bisa dibuat.');
+    }
+    $tujuan = $folderUpload . '/' . $namaBaru;
 
     if (!move_uploaded_file($file['tmp_name'], $tujuan)) {
         throw new RuntimeException('Gambar gagal disimpan ke server.');
@@ -169,7 +156,7 @@ $produks = $stmt->fetchAll();
 include __DIR__ . '/../Navbar/header.php';
 ?>
 <!-- ===================== FORM TAMBAH / EDIT ===================== -->
-<h2 class="mb-3"><i class="bi bi-box-seam"></i> Produk Saya</h2>
+<h2 class="mb-3"><i class="bi bi-box-seam"></i> New Produk</h2>
 
 <div class="card shadow-sm mb-4">
   <div class="card-body">
@@ -208,7 +195,7 @@ include __DIR__ . '/../Navbar/header.php';
       </div>
 
       <div class="mb-3">
-        <label class="form-label" for="gambar">Gambar Produk (JPG/PNG/WebP, maks 2 MB)</label>
+          <label class="form-label" for="gambar">Gambar Produk (JPG/PNG/WebP, maks <?= (int)$maksGambarMb ?> MB)</label>
         <input class="form-control" type="file" id="gambar" name="gambar" accept=".jpg,.jpeg,.png,.webp">
         <?php if ($sedangEdit && !empty($sedangEdit['gambar'])): ?>
           <div class="form-text">
@@ -231,7 +218,7 @@ include __DIR__ . '/../Navbar/header.php';
 <!-- ===================== DAFTAR PRODUK SENDIRI ===================== -->
 <div class="card shadow-sm">
   <div class="card-body">
-    <h5 class="card-title">Daftar Produk Anda</h5>
+    <h5 class="card-title">Daftar Produk</h5>
     <?php if (!$produks): ?>
       <p class="text-muted mb-0">Belum ada produk. Isi form di atas untuk menambah produk pertama Anda.</p>
     <?php else: ?>
@@ -245,7 +232,7 @@ include __DIR__ . '/../Navbar/header.php';
               <tr>
                 <td style="width:70px;">
                   <?php if (!empty($p['gambar'])): ?>
-                    <img src="img/produk/<?= e($p['gambar']) ?>" alt=""
+                    <img src="../img/produk/<?= e($p['gambar']) ?>" alt=""
                          style="width:56px; height:56px; object-fit:cover;" class="rounded">
                   <?php else: ?>
                     <span class="text-muted"><i class="bi bi-image fs-4"></i></span>

@@ -26,7 +26,7 @@ if ($user && $user['role'] === 'pembeli' && isset($pdo)) {
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 </head>
-<body class="bg-light">
+<body class="bg-light d-flex flex-column min-vh-100">
 
 <!-- ===================== NAVBAR ===================== -->
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
@@ -128,7 +128,7 @@ if ($user && $user['role'] === 'pembeli' && isset($pdo)) {
 <!-- =================== /NAVBAR =================== -->
 
 <!-- Pesan flash (mis. "Pembayaran gagal") dicetak di sini lalu hilang. -->
-<main class="container py-4">
+<main class="container flex-grow-1 py-5">
   <?php foreach (get_flashes() as $flash): ?>
     <div class="alert alert-<?= e($flash['type']) ?> alert-dismissible fade show" role="alert">
       <?= e($flash['message']) ?>

@@ -7,7 +7,7 @@
 ?>
 </main>
 
-<footer class="border-top py-4 mt-4 bg-white">
+<footer class="border-top py-4 mt-auto bg-white shadow-sm">
   <div class="container text-center text-muted small">
     Toko Online &copy; <?= date('Y') ?>
   </div>
