@@ -18,7 +18,7 @@ $pageTitle = 'Detail Produk';
 $id = (int)($_GET['id'] ?? 0);
 if ($id <= 0) {
     flash('warning', 'Produk tidak ditemukan.');
-    redirect('Index/index.php');
+    redirect('../Index/index.php');
 }
 
 $stmt = $pdo->prepare(
@@ -31,7 +31,7 @@ $produk = $stmt->fetch();
 
 if (!$produk) {
     flash('warning', 'Produk tidak ditemukan atau sudah tidak dijual.');
-    redirect('Index/index.php');
+    redirect('../Index/index.php');
 }
 
 // ---------------------------------------------------------------------
@@ -67,7 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $stmt->execute([$_SESSION['user']['id'], $id, $jumlah]);
 
     flash('success', 'Produk ditambahkan ke keranjang.');
-    redirect('Index/keranjang.php'); // pola PRG: setelah POST selalu redirect
+    redirect('../Index/keranjang.php'); // pola PRG: setelah POST selalu redirect
 }
 
 include __DIR__ . '/../Navbar/header.php';
@@ -81,7 +81,7 @@ include __DIR__ . '/../Navbar/header.php';
   <div class="row g-0">
     <div class="col-md-5">
       <?php if (!empty($produk['gambar'])): ?>
-        <img src="img/produk/<?= e($produk['gambar']) ?>" class="img-fluid h-100"
+        <img src="../img/produk/<?= e($produk['gambar']) ?>" class="img-fluid h-100"
              alt="<?= e($produk['nama']) ?>" style="object-fit:cover;">
       <?php else: ?>
         <div class="bg-secondary text-white d-flex align-items-center justify-content-center h-100"

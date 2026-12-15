@@ -96,7 +96,7 @@ include __DIR__ . '/../Navbar/header.php';
             <?php foreach ($produks as $p): ?>
               <tr>
                 <td>
-                  <a href="produk_detail.php?id=<?= (int)$p['id'] ?>"><?= e($p['nama']) ?></a>
+                  <a href="../Saller/produk_detail.php?id=<?= (int)$p['id'] ?>"><?= e($p['nama']) ?></a>
                 </td>
                 <td>
                   <?= e($p['nama_penjual']) ?>

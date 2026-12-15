@@ -142,7 +142,7 @@ include __DIR__ . '/../Navbar/header.php';
         <?php foreach ($items as $item): ?>
           <tr>
             <td>
-              <a href="produk_detail.php?id=<?= (int)$item['produk_id'] ?>">
+              <a href="../Saller/produk_detail.php?id=<?= (int)$item['produk_id'] ?>">
                 <?= e($item['nama']) ?>
               </a>
             </td>

@@ -118,7 +118,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $pdo->commit(); // simpan semua perubahan sekaligus
 
         flash('success', 'Pesanan berhasil dibuat. Silakan bayar di daftar Pesanan Saya.');
-        redirect('pesanan_saya.php');
+        redirect('../Saller/pesanan_saya.php');
     } catch (RuntimeException $e) {
         $pdo->rollBack(); // batalkan semua, jangan ada yang tersimpan
         flash('danger', 'Checkout gagal: ' . $e->getMessage());

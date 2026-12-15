@@ -1,13 +1,5 @@
 <?php
-// =====================================================================
-// login.php — halaman LOGIN untuk semua role (pembeli/penjual/admin).
-// Alur: isi username+password -> cocokkan hash di database ->
-// simpan identitas di session -> diarahkan dashboard.php, dan
-// dashboard.php yang meneruskan ke halaman utama sesuai role.
-// Berbeda dengan kode lama: password sekarang dicek dengan
-// password_verify() dan role ikut disimpan, jadi satu halaman login
-// bisa melayani 3 peran sekaligus.
-// =====================================================================
+
 require_once __DIR__ . '/koneksi.php';
 require_once __DIR__ . '/../functions.php';
 
@@ -93,7 +85,7 @@ include __DIR__ . '/../Navbar/header.php';
         </form>
 
         <p class="text-center mt-3 mb-0">
-          Belum punya akun? <a href="register.php">Daftar di sini</a>
+          Belum punya akun? <a href="../Index/register.php">Daftar di sini</a>
         </p>
 
         <!-- Info akun contoh, hanya untuk mempermudah mencoba aplikasi. -->

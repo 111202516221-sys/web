@@ -67,7 +67,7 @@ include __DIR__ . '/../Navbar/header.php';
       <div class="col">
         <div class="card h-100 shadow-sm">
           <?php if (!empty($p['gambar'])): ?>
-            <img src="img/produk/<?= e($p['gambar']) ?>" class="card-img-top"
+            <img src="../img/produk/<?= e($p['gambar']) ?>" class="card-img-top"
                  alt="<?= e($p['nama']) ?>" style="height:180px; object-fit:cover;">
           <?php else: ?>
             <!-- Tampilan pengganti kalau penjual belum upload gambar -->
@@ -91,7 +91,7 @@ include __DIR__ . '/../Navbar/header.php';
             </p>
 
             <div class="d-grid gap-2">
-              <a class="btn btn-outline-primary btn-sm" href="produk_detail.php?id=<?= (int)$p['id'] ?>">
+              <a class="btn btn-outline-primary btn-sm" href="../Saller/produk_detail.php?id=<?= (int)$p['id'] ?>">
                 <i class="bi bi-eye"></i> Lihat Detail
               </a>
 

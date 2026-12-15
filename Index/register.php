@@ -11,7 +11,7 @@ require_once __DIR__ . '/../functions.php';
 
 // Kalau sudah login, tidak perlu daftar lagi.
 if (current_user()) {
-    redirect('dashboard.php');
+    redirect('../Koneksi/dashboard.php');
 }
 
 $pageTitle = 'Daftar';
@@ -80,7 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ]);
 
         flash('success', 'Akun berhasil dibuat. Silakan login.');
-        redirect('login.php');
+        redirect('../Koneksi/login.php');
     }
 }
 
@@ -147,7 +147,7 @@ include __DIR__ . '/../Navbar/header.php';
         </form>
 
         <p class="text-center mt-3 mb-0">
-          Sudah punya akun? <a href="login.php">Login di sini</a>
+          Sudah punya akun? <a href="../Koneksi/login.php">Login di sini</a>
         </p>
       </div>
     </div>

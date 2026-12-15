@@ -5,5 +5,5 @@
 // admin.php diarahkan ke dashboard.php, yang akan meneruskan ke
 // halaman utama sesuai role (admin/pembeli/penjual) setelah login.
 // ===================================================================== *//
-require_once __DIR__ . '/functions.php';
-redirect('dashboard.php');
+require_once __DIR__ . '/../functions.php';
+redirect('../Koneksi/dashboard.php');

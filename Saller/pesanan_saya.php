@@ -88,7 +88,7 @@ include __DIR__ . '/../Navbar/header.php';
 
 <?php if (!$pesanans): ?>
   <div class="alert alert-warning text-center">
-    Belum ada pesanan. <a class="alert-link" href="Index/index.php">Mulai belanja di katalog</a>
+    Belum ada pesanan. <a class="alert-link" href="../Index/index.php">Mulai belanja di katalog</a>
   </div>
 <?php else: ?>
   <?php foreach ($pesanans as $pesanan): ?>
@@ -127,7 +127,7 @@ include __DIR__ . '/../Navbar/header.php';
         <!-- Tombol aksi berubah mengikuti status pesanan -->
         <div class="d-flex flex-wrap gap-2">
           <?php if (in_array($pesanan['status'], ['menunggu_pembayaran', 'pembayaran_gagal'], true)): ?>
-            <a class="btn btn-success btn-sm" href="pembayaran.php?id=<?= (int)$pesanan['id'] ?>">
+            <a class="btn btn-success btn-sm" href="../Index/pembayaran.php?id=<?= (int)$pesanan['id'] ?>">
               <i class="bi bi-credit-card"></i>
               <?= $pesanan['status'] === 'pembayaran_gagal' ? 'Coba Bayar Lagi' : 'Bayar Sekarang' ?>
             </a>

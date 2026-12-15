@@ -38,7 +38,7 @@ $metodes = [
 $pesananId = (int)($_GET['id'] ?? 0);
 if ($pesananId <= 0) {
     flash('warning', 'Pesanan tidak ditemukan.');
-    redirect('pesanan_saya.php');
+    redirect('../Saller/pesanan_saya.php');
 }
 
 $stmt = $pdo->prepare(
@@ -51,7 +51,7 @@ $pesanan = $stmt->fetch();
 
 if (!$pesanan) {
     flash('warning', 'Pesanan tidak ditemukan.');
-    redirect('pesanan_saya.php');
+    redirect('../Saller/pesanan_saya.php');
 }
 
 // Ingat daftar barang pesanan untuk ditampilkan & untuk kurangi stok.
@@ -76,7 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!$bisaDibayar) {
         flash('warning', 'Pesanan ini sudah tidak bisa dibayar (status: '
             . status_label($pesanan['status'])['label'] . ').');
-        redirect('pesanan_saya.php');
+        redirect('../Saller/pesanan_saya.php');
     }
 
     // Hasil simulasi: hanya "kartu_gagal" yang menghasilkan gagal.
@@ -137,7 +137,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $pdo->commit();
 
         flash('success', 'Pembayaran berhasil! Pesanan menunggu penjual menyiapkan & mengirim barang.');
-        redirect('pesanan_saya.php');
+        redirect('../Saller/pesanan_saya.php');
     } catch (RuntimeException $e) {
         $pdo->rollBack();
         flash('danger', 'Pembayaran gagal: ' . $e->getMessage());
@@ -190,7 +190,7 @@ $labelStatus = status_label($pesanan['status']);
           <div class="alert alert-info mb-0">
             Pesanan ini tidak bisa dibayar lagi karena statusnya
             "<strong><?= e($labelStatus['label']) ?></strong>".
-            <br><a class="alert-link" href="pesanan_saya.php">Kembali ke Pesanan Saya</a>
+            <br><a class="alert-link" href="../Saller/pesanan_saya.php">Kembali ke Pesanan Saya</a>
           </div>
         <?php else: ?>
           <?php if ($pesanan['status'] === 'pembayaran_gagal'): ?>
