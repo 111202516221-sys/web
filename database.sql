@@ -168,9 +168,9 @@ INSERT INTO users (id, nama, username, email, password_hash, role) VALUES
  '$2y$12$XGBChnIVd2vFpnOZs521QOZzku0b793iZwiwVT9cq0lDh5nVexnHW', 'penjual');
 
 INSERT INTO produk (penjual_id, nama, deskripsi, harga, stok, gambar) VALUES
-(2, 'Sepatu Lari Ringan', 'Sepatu nyaman untuk lari pagi dan jalan jauh.', 250000, 10, NULL),
-(2, 'Tas Ransel Kanvas',  'Tas ransel kuat bahan kanvas, muat laptop 14 inci.', 180000, 7, NULL),
-(2, 'Botol Minum 1L',     'Botol minum plastik food-grade 1 liter.', 35000, 25, NULL),
+(2, 'Sepatu Lari Ringan', 'Sepatu nyaman untuk lari pagi dan jalan jauh.', 250000, 10, 'banner-1.jpg'),
+(2, 'Tas Ransel Kanvas',  'Tas ransel kuat bahan kanvas, muat laptop 14 inci.', 180000, 7, 'banner-2.jpg'),
+(2, 'Botol Minum 1L',     'Botol minum plastik food-grade 1 liter.', 35000, 25, 'banner-3.jpg'),
 (4, 'Kaos Polos Cotton',  'Kaos cotton combed 30s, tidak mudah melar.', 75000, 20, NULL),
 (4, 'Topi Baseball',      'Topi baseball adjustable strap.', 50000, 15, NULL);
 
