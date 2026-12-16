@@ -168,8 +168,26 @@ INSERT INTO users (id, nama, username, email, password_hash, role) VALUES
  '$2y$12$XGBChnIVd2vFpnOZs521QOZzku0b793iZwiwVT9cq0lDh5nVexnHW', 'penjual');
 
 INSERT INTO produk (penjual_id, nama, deskripsi, harga, stok, gambar) VALUES
-(2, 'Sepatu Lari Ringan', 'Sepatu nyaman untuk lari pagi dan jalan jauh.', 250000, 10, NULL),
-(2, 'Tas Ransel Kanvas',  'Tas ransel kuat bahan kanvas, muat laptop 14 inci.', 180000, 7, NULL),
-(2, 'Botol Minum 1L',     'Botol minum plastik food-grade 1 liter.', 35000, 25, NULL),
+(2, 'Sepatu Lari Ringan', 'Sepatu nyaman untuk lari pagi dan jalan jauh.', 250000, 10, 'banner-1.jpg'),
+(2, 'Tas Ransel Kanvas',  'Tas ransel kuat bahan kanvas, muat laptop 14 inci.', 180000, 7, 'banner-2.jpg'),
+(2, 'Botol Minum 1L',     'Botol minum plastik food-grade 1 liter.', 35000, 25, 'banner-3.jpg'),
 (4, 'Kaos Polos Cotton',  'Kaos cotton combed 30s, tidak mudah melar.', 75000, 20, NULL),
 (4, 'Topi Baseball',      'Topi baseball adjustable strap.', 50000, 15, NULL);
+
+-- Peralatan masak (data tambahan)
+INSERT INTO produk (penjual_id, nama, deskripsi, harga, stok, gambar, aktif) VALUES
+(2, 'Kompor Portable Myvo',
+ 'Kompor portable 2 mata yang ringan dan mudah dibawa. Cocok untuk masak sederhana di luar rumah, kos, atau saat darurat.',
+ 189000, 12, 'kompor-myvo.png', 1),
+(2, 'Wajan Nonstick Sinclair',
+ 'Wajan anti lengket dengan coating Teflon, cocok untuk menggoreng, menumis, dan memasak nasi. Badan aluminium dengan pegangan nyaman.',
+ 129000, 15, 'teflon-senclair.png', 1),
+(2, 'Parutan Keju',
+ 'Parutan kecil berbahan stainless steel untuk parutan keju, sayur, dan bahan tambahan. Ukuran praktis dan mudah disimpan di dapur.',
+ 19000, 40, 'parutan-keju.png', 1),
+(2, 'Pisau Dapur 20 cm',
+ 'Pisau dapur dengan bilah stainless steel dan pegangan nyaman. Cocok untuk memotong sayur, daging, dan lain-lain.',
+ 59000, 25, 'pisau-dapur.png', 1),
+(2, 'Rice Cooker Advance',
+ 'Rice cooker elektrik 1,5 liter (3 cup) dengan penghangat dan timer. Cocok untuk memasak nasi sehari-hari untuk keluarga kecil.',
+ 249000, 10, 'rice-cooker-advance.png', 1);

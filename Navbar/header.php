@@ -25,6 +25,9 @@ if ($user && $user['role'] === 'pembeli' && isset($pdo)) {
   <title><?= e($pageTitle) ?> — Toko Online</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<?php if (!empty($extraCss)): ?>
+  <link href="<?= htmlspecialchars((string)$extraCss, ENT_QUOTES, 'UTF-8') ?>" rel="stylesheet">
+  <?php endif; ?>
 </head>
 <body class="bg-light d-flex flex-column min-vh-100">
 
