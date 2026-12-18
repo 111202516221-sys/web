@@ -41,6 +41,8 @@ CREATE TABLE produk (
   penjual_id  INT UNSIGNED NOT NULL,
   nama        VARCHAR(150) NOT NULL,
   deskripsi   TEXT NULL,
+  kategori    VARCHAR(30) NOT NULL DEFAULT 'alat_dapur',
+  subkategori VARCHAR(100) NULL,
   harga       INT UNSIGNED NOT NULL,
   stok        INT UNSIGNED NOT NULL DEFAULT 0,
   gambar      VARCHAR(255) NULL,
@@ -167,27 +169,27 @@ INSERT INTO users (id, nama, username, email, password_hash, role) VALUES
 (4, 'Raka Penjual', 'penjual2','penjual2@toko.local',
  '$2y$12$XGBChnIVd2vFpnOZs521QOZzku0b793iZwiwVT9cq0lDh5nVexnHW', 'penjual');
 
-INSERT INTO produk (penjual_id, nama, deskripsi, harga, stok, gambar) VALUES
-(2, 'Sepatu Lari Ringan', 'Sepatu nyaman untuk lari pagi dan jalan jauh.', 250000, 10, 'banner-1.jpg'),
-(2, 'Tas Ransel Kanvas',  'Tas ransel kuat bahan kanvas, muat laptop 14 inci.', 180000, 7, 'banner-2.jpg'),
-(2, 'Botol Minum 1L',     'Botol minum plastik food-grade 1 liter.', 35000, 25, 'banner-3.jpg'),
-(4, 'Kaos Polos Cotton',  'Kaos cotton combed 30s, tidak mudah melar.', 75000, 20, NULL),
-(4, 'Topi Baseball',      'Topi baseball adjustable strap.', 50000, 15, NULL);
+INSERT INTO produk (penjual_id, nama, deskripsi, kategori, harga, stok, gambar) VALUES
+(2, 'Sepatu Lari Ringan', 'Sepatu nyaman untuk lari pagi dan jalan jauh.', 'alat_dapur', 250000, 10, 'banner-1.jpg'),
+(2, 'Tas Ransel Kanvas',  'Tas ransel kuat bahan kanvas, muat laptop 14 inci.', 'alat_dapur', 180000, 7, 'banner-2.jpg'),
+(2, 'Botol Minum 1L',     'Botol minum plastik food-grade 1 liter.', 'alat_dapur', 35000, 25, 'banner-3.jpg'),
+(4, 'Kaos Polos Cotton',  'Kaos cotton combed 30s, tidak mudah melar.', 'alat_dapur', 75000, 20, NULL),
+(4, 'Topi Baseball',      'Topi baseball adjustable strap.', 'alat_dapur', 50000, 15, NULL);
 
 -- Peralatan masak (data tambahan)
-INSERT INTO produk (penjual_id, nama, deskripsi, harga, stok, gambar, aktif) VALUES
+INSERT INTO produk (penjual_id, nama, deskripsi, kategori, harga, stok, gambar, aktif) VALUES
 (2, 'Kompor Portable Myvo',
  'Kompor portable 2 mata yang ringan dan mudah dibawa. Cocok untuk masak sederhana di luar rumah, kos, atau saat darurat.',
- 189000, 12, 'kompor-myvo.png', 1),
+ 'elektronik_gas', 189000, 12, 'kompor-myvo.png', 1),
 (2, 'Wajan Nonstick Sinclair',
  'Wajan anti lengket dengan coating Teflon, cocok untuk menggoreng, menumis, dan memasak nasi. Badan aluminium dengan pegangan nyaman.',
- 129000, 15, 'teflon-senclair.png', 1),
+ 'wajan', 129000, 15, 'teflon-senclair.png', 1),
 (2, 'Parutan Keju',
  'Parutan kecil berbahan stainless steel untuk parutan keju, sayur, dan bahan tambahan. Ukuran praktis dan mudah disimpan di dapur.',
- 19000, 40, 'parutan-keju.png', 1),
+ 'alat_dapur', 19000, 40, 'parutan-keju.png', 1),
 (2, 'Pisau Dapur 20 cm',
  'Pisau dapur dengan bilah stainless steel dan pegangan nyaman. Cocok untuk memotong sayur, daging, dan lain-lain.',
- 59000, 25, 'pisau-dapur.png', 1),
+ 'pisau', 59000, 25, 'pisau-dapur.png', 1),
 (2, 'Rice Cooker Advance',
  'Rice cooker elektrik 1,5 liter (3 cup) dengan penghangat dan timer. Cocok untuk memasak nasi sehari-hari untuk keluarga kecil.',
- 249000, 10, 'rice-cooker-advance.png', 1);
+ 'elektronik_gas', 249000, 10, 'rice-cooker-advance.png', 1);

@@ -33,6 +33,16 @@ function e($value): string
     return htmlspecialchars((string)($value ?? ''), ENT_QUOTES, 'UTF-8');
 }
 
+function kategori_produk(): array
+{
+    return [
+        'pisau' => 'Pisau',
+        'wajan' => 'Wajan / Cookware',
+        'elektronik_gas' => 'Elektronik & Gas',
+        'alat_dapur' => 'Sendok & Peralatan Dapur',
+    ];
+}
+
 // ---------------------------------------------------------------------
 // CSRF: token rahasia yang disisipkan ke setiap form POST.
 // Gunanya mencegah website lain mengirim form diam-diam atas nama
