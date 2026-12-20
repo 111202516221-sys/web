@@ -135,11 +135,11 @@ html[data-theme="dark"] .badge-category {
   color: #082033;
 }
 
-.banner-produk__title {
+html[data-theme="dark"] .banner-produk__title {
   color: var(--shop-text);
 }
 
-.banner-produk__frame {
-  border-color: var(--shop-border);
-  background: var(--shop-surface);
+html[data-theme="dark"] .banner-produk__frame{
+    border-color: var(--shop-border);
+    background: var(--shop-surface);
 }
