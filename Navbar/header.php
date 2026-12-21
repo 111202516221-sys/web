@@ -23,13 +23,15 @@ if ($user && $user['role'] === 'pembeli' && isset($pdo)) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= e($pageTitle) ?> — Toko Online</title>
+  <script src="/web/assets/theme.js"></script>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="/web/assets/theme.css" rel="stylesheet">
 <?php if (!empty($extraCss)): ?>
   <link href="<?= htmlspecialchars((string)$extraCss, ENT_QUOTES, 'UTF-8') ?>" rel="stylesheet">
   <?php endif; ?>
 </head>
-<body class="bg-light d-flex flex-column min-vh-100">
+<body class="d-flex flex-column min-vh-100">
 
 <!-- ===================== NAVBAR ===================== -->
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
@@ -106,6 +108,12 @@ if ($user && $user['role'] === 'pembeli' && isset($pdo)) {
       </ul>
 
       <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item me-lg-2 mb-2 mb-lg-0">
+          <button class="btn btn-outline-light btn-sm" type="button"
+                  data-theme-toggle aria-pressed="false" aria-label="Ubah mode warna">
+            <i class="bi bi-moon-stars" aria-hidden="true"></i> Gelap
+          </button>
+        </li>
         <?php if ($user): ?>
           <li class="nav-item me-2 text-light small">
             Halo, <strong><?= e($user['nama']) ?></strong>

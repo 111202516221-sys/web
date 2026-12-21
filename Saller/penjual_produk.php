@@ -57,13 +57,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $produkId  = (int)($_POST['produk_id'] ?? 0); // 0 = produk baru
         $nama      = trim((string)($_POST['nama'] ?? ''));
         $deskripsi = trim((string)($_POST['deskripsi'] ?? ''));
+        $kategori = trim((string)($_POST['kategori'] ?? ''));
+        $subkategori = trim((string)($_POST['subkategori'] ?? ''));
         $harga     = (int)($_POST['harga'] ?? 0);
         $stok      = (int)($_POST['stok'] ?? 0);
 
-        if ($nama === '' || $harga < 0 || $stok < 0) {
-            flash('danger', 'Nama wajib diisi, harga dan stok tidak boleh negatif.');
+        if ($nama === '' || $harga < 0 || $stok < 0
+            || !array_key_exists($kategori, kategori_produk())
+            || mb_strlen($subkategori) > 100) {
+            flash('danger', 'Nama dan kategori wajib diisi, harga/stok tidak boleh negatif, dan subkategori maksimal 100 karakter.');
             redirect('penjual_produk.php' . ($produkId > 0 ? '?edit=' . $produkId : ''));
         }
+        $subkategori = $subkategori === '' ? null : $subkategori;
 
         try {
             $gambarBaru = proses_upload_gambar();
@@ -76,24 +81,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // UPDATE produk sendiri. Gambar hanya diganti kalau ada upload baru.
             if ($gambarBaru !== null) {
                 $stmt = $pdo->prepare(
-                    'UPDATE produk SET nama = ?, deskripsi = ?, harga = ?, stok = ?, gambar = ?
+                    'UPDATE produk SET nama = ?, deskripsi = ?, kategori = ?, subkategori = ?, harga = ?, stok = ?, gambar = ?
                       WHERE id = ? AND penjual_id = ?'
                 );
-                $stmt->execute([$nama, $deskripsi, $harga, $stok, $gambarBaru, $produkId, $penjualId]);
+                $stmt->execute([$nama, $deskripsi, $kategori, $subkategori, $harga, $stok, $gambarBaru, $produkId, $penjualId]);
             } else {
                 $stmt = $pdo->prepare(
-                    'UPDATE produk SET nama = ?, deskripsi = ?, harga = ?, stok = ?
+                    'UPDATE produk SET nama = ?, deskripsi = ?, kategori = ?, subkategori = ?, harga = ?, stok = ?
                       WHERE id = ? AND penjual_id = ?'
                 );
-                $stmt->execute([$nama, $deskripsi, $harga, $stok, $produkId, $penjualId]);
+                $stmt->execute([$nama, $deskripsi, $kategori, $subkategori, $harga, $stok, $produkId, $penjualId]);
             }
             flash('success', 'Produk berhasil diperbarui.');
         } else {
             $stmt = $pdo->prepare(
-                'INSERT INTO produk (penjual_id, nama, deskripsi, harga, stok, gambar)
-                 VALUES (?, ?, ?, ?, ?, ?)'
+                'INSERT INTO produk (penjual_id, nama, deskripsi, kategori, subkategori, harga, stok, gambar)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
             );
-            $stmt->execute([$penjualId, $nama, $deskripsi, $harga, $stok, $gambarBaru]);
+            $stmt->execute([$penjualId, $nama, $deskripsi, $kategori, $subkategori, $harga, $stok, $gambarBaru]);
             flash('success', 'Produk baru berhasil ditambahkan.');
         }
         redirect('penjual_produk.php');
@@ -179,6 +184,28 @@ include __DIR__ . '/../Navbar/header.php';
       <div class="mb-3">
         <label class="form-label" for="deskripsi">Deskripsi</label>
         <textarea class="form-control" id="deskripsi" name="deskripsi" rows="3"><?= e($sedangEdit['deskripsi'] ?? '') ?></textarea>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label" for="kategori">Kategori utama *</label>
+          <select class="form-select" id="kategori" name="kategori" required>
+            <option value="">Pilih kategori</option>
+            <?php foreach (kategori_produk() as $kode => $label): ?>
+              <option value="<?= e($kode) ?>"
+                <?= ($sedangEdit['kategori'] ?? '') === $kode ? 'selected' : '' ?>>
+                <?= e($label) ?>
+              </option>
+            <?php endforeach; ?>
+          </select>
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label" for="subkategori">Subkategori (opsional)</label>
+          <input class="form-control" id="subkategori" name="subkategori" maxlength="100"
+                 placeholder="Contoh: sendok makan, spatula"
+                 value="<?= e($sedangEdit['subkategori'] ?? '') ?>">
+          <div class="form-text">Produk dengan subkategori tetap tampil di hasil, setelah produk utama.</div>
+        </div>
       </div>
 
       <div class="row">
