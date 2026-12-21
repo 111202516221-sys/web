@@ -73,7 +73,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 include __DIR__ . '/../Navbar/header.php';
 ?>
 <!-- ===================== DETAIL PRODUK ===================== -->
-<a class="btn btn-outline-secondary btn-sm mb-3" href="/web/Index/index.php">
+<a class="btn btn-outline-secondary btn-sm mb-3" href="<?= e(app_url('Index/index.php')) ?>">
   <i class="bi bi-arrow-left"></i> Kembali ke Katalog
 </a>
 
@@ -122,7 +122,7 @@ include __DIR__ . '/../Navbar/header.php';
             <div class="alert alert-warning mb-0">Produk ini sedang habis. Coba lagi nanti.</div>
           <?php endif; ?>
         <?php elseif (!current_user()): ?>
-<a class="btn btn-primary" href="/web/Koneksi/login.php">Login untuk Membeli</a>
+<a class="btn btn-primary" href="<?= e(app_url('Koneksi/login.php')) ?>">Login untuk Membeli</a>
         <?php else: ?>
           <p class="text-muted mb-0">Akun <?= e($_SESSION['user']['role']) ?> tidak bisa membeli. Login dengan akun pembeli.</p>
         <?php endif; ?>

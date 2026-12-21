@@ -33,6 +33,16 @@ function e($value): string
     return htmlspecialchars((string)($value ?? ''), ENT_QUOTES, 'UTF-8');
 }
 
+// URL aplikasi otomatis menyesuaikan lokasi instalasi:
+// - lokal XAMPP: /web/...
+// - hosting: /...
+function app_url(string $path): string
+{
+    $script = str_replace('\\', '/', (string)($_SERVER['SCRIPT_NAME'] ?? ''));
+    $base = (str_starts_with($script, '/web/')) ? '/web' : '';
+    return $base . '/' . ltrim($path, '/');
+}
+
 function kategori_produk(): array
 {
     return [
@@ -125,7 +135,7 @@ function require_login(): void
 {
     if (!current_user()) {
         flash('warning', 'Silakan login dulu untuk melanjutkan.');
-        redirect('/web/Koneksi/login.php');
+        redirect(app_url('Koneksi/login.php'));
     }
 }
 
@@ -134,7 +144,7 @@ function require_role(array $roles): void
     require_login();
     if (!in_array($_SESSION['user']['role'], $roles, true)) {
         flash('danger', 'Halaman itu khusus untuk: ' . implode(', ', $roles) . '.');
-        redirect('/web/Koneksi/dashboard.php');
+        redirect(app_url('Koneksi/dashboard.php'));
     }
 }
 

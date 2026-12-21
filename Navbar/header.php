@@ -23,10 +23,10 @@ if ($user && $user['role'] === 'pembeli' && isset($pdo)) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= e($pageTitle) ?> — Toko Online</title>
-  <script src="/web/assets/theme.js"></script>
+  <script src="<?= e(app_url('assets/theme.js')) ?>"></script>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-  <link href="/web/assets/theme.css" rel="stylesheet">
+  <link href="<?= e(app_url('assets/theme.css')) ?>" rel="stylesheet">
 <?php if (!empty($extraCss)): ?>
   <link href="<?= htmlspecialchars((string)$extraCss, ENT_QUOTES, 'UTF-8') ?>" rel="stylesheet">
   <?php endif; ?>
@@ -36,7 +36,7 @@ if ($user && $user['role'] === 'pembeli' && isset($pdo)) {
 <!-- ===================== NAVBAR ===================== -->
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
   <div class="container">
-<a class="navbar-brand fw-bold" href="/web/Index/index.php">
+<a class="navbar-brand fw-bold" href="<?= e(app_url('Index/index.php')) ?>">
       <i class="bi bi-shop"></i> Toko Online
     </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
@@ -48,13 +48,13 @@ if ($user && $user['role'] === 'pembeli' && isset($pdo)) {
     <div class="collapse navbar-collapse" id="navbarUtama">
       <ul class="navbar-nav me-auto mb-2 mb-lg-0">
         <li class="nav-item">
-<a class="nav-link" href="/web/Index/index.php">Home</a>
+<a class="nav-link" href="<?= e(app_url('Index/index.php')) ?>">Home</a>
         </li>
 
         <?php if ($user && $user['role'] === 'pembeli'): ?>
           <!-- Menu khusus PEMBELI -->
           <li class="nav-item">
-<a class="nav-link" href="/web/Index/keranjang.php">
+<a class="nav-link" href="<?= e(app_url('Index/keranjang.php')) ?>">
               <i class="bi bi-cart"></i> Keranjang
               <?php if ($keranjangCount > 0): ?>
                 <span class="badge bg-danger"><?= $keranjangCount ?></span>
@@ -62,7 +62,7 @@ if ($user && $user['role'] === 'pembeli' && isset($pdo)) {
             </a>
           </li>
           <li class="nav-item">
-<a class="nav-link" href="/web/Saller/pesanan_saya.php">
+<a class="nav-link" href="<?= e(app_url('Saller/pesanan_saya.php')) ?>">
               <i class="bi bi-bag-check"></i> Pesanan Saya
             </a>
           </li>
@@ -71,12 +71,12 @@ if ($user && $user['role'] === 'pembeli' && isset($pdo)) {
         <?php if ($user && $user['role'] === 'penjual'): ?>
           <!-- Menu khusus PENJUAL -->
           <li class="nav-item">
-<a class="nav-link" href="/web/Saller/penjual_produk.php">
+<a class="nav-link" href="<?= e(app_url('Saller/penjual_produk.php')) ?>">
               <i class="bi bi-box-seam"></i> Produk Saya
             </a>
           </li>
           <li class="nav-item">
-<a class="nav-link" href="/web/Saller/penjual_pesanan.php">
+<a class="nav-link" href="<?= e(app_url('Saller/penjual_pesanan.php')) ?>">
               <i class="bi bi-inbox"></i> Pesanan Masuk
             </a>
           </li>
@@ -85,22 +85,22 @@ if ($user && $user['role'] === 'pembeli' && isset($pdo)) {
 <!-- Menu khusus ADMIN -->
         <?php if ($user && $user['role'] === 'admin'): ?>
           <li class="nav-item">
-<a class="nav-link" href="/web/Admin/admin_dashboard.php">
+<a class="nav-link" href="<?= e(app_url('Admin/admin_dashboard.php')) ?>">
               <i class="bi bi-speedometer2"></i> Dashboard Admin
             </a>
           </li>
           <li class="nav-item">
-<a class="nav-link" href="/web/Admin/admin_user.php">
+<a class="nav-link" href="<?= e(app_url('Admin/admin_user.php')) ?>">
               <i class="bi bi-people"></i> Kelola Penjual &amp; User
             </a>
           </li>
           <li class="nav-item">
-<a class="nav-link" href="/web/Admin/admin_produk.php">
+<a class="nav-link" href="<?= e(app_url('Admin/admin_produk.php')) ?>">
               <i class="bi bi-box-seam"></i> Semua Produk
             </a>
           </li>
           <li class="nav-item">
-<a class="nav-link" href="/web/Admin/admin_pesanan.php">
+<a class="nav-link" href="<?= e(app_url('Admin/admin_pesanan.php')) ?>">
               <i class="bi bi-receipt"></i> Semua Pesanan
             </a>
           </li>
@@ -120,16 +120,16 @@ if ($user && $user['role'] === 'pembeli' && isset($pdo)) {
             <span class="badge bg-secondary text-capitalize"><?= e($user['role']) ?></span>
           </li>
           <li class="nav-item">
-<a class="btn btn-outline-light btn-sm" href="/web/Koneksi/logout.php">
+<a class="btn btn-outline-light btn-sm" href="<?= e(app_url('Koneksi/logout.php')) ?>">
               <i class="bi bi-box-arrow-right"></i> Logout
             </a>
           </li>
         <?php else: ?>
           <li class="nav-item me-2">
-<a class="nav-link" href="/web/Koneksi/login.php">Login</a>
+<a class="nav-link" href="<?= e(app_url('Koneksi/login.php')) ?>">Login</a>
           </li>
           <li class="nav-item">
-<a class="btn btn-primary btn-sm" href="/web/Index/register.php">Daftar</a>
+<a class="btn btn-primary btn-sm" href="<?= e(app_url('Index/register.php')) ?>">Daftar</a>
           </li>
         <?php endif; ?>
       </ul>

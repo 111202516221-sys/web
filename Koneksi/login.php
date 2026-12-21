@@ -90,11 +90,7 @@ include __DIR__ . '/../Navbar/header.php';
 
         <!-- Info akun contoh, hanya untuk mempermudah mencoba aplikasi. -->
         <hr>
-        <p class="small text-muted mb-0">
-          Akun contoh: <code>admin/admin123</code> ·
-          <code>penjual/penjual123</code> ·
-          <code>pembeli/pembeli123</code>
-        </p>
+        
       </div>
     </div>
   </div>
