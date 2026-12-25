@@ -83,7 +83,7 @@ include __DIR__ . '/../Navbar/header.php';
 ?>
 <!-- ===================== HERO / JUDUL ===================== -->
 <div class="p-3 mb-3 rounded shadow-sm text-center">
-  <h1 class="text-center p-4 mb-3">Selamat Berbelanja di Toko Online</h1>
+  <h1 class="text-center p-4 mb-3">Selamat Berbelanja di Kitchen Station</h1>
   <form method="get" class="row g-2 justify-content-center mx-auto" style="max-width: 900px;">
     <div class="col-md-6">
       <label class="visually-hidden" for="cariProduk">Cari produk</label>

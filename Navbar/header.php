@@ -36,8 +36,8 @@ if ($user && $user['role'] === 'pembeli' && isset($pdo)) {
 <!-- ===================== NAVBAR ===================== -->
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
   <div class="container">
-<a class="navbar-brand fw-bold" href="<?= e(app_url('Index/index.php')) ?>">
-      <i class="bi bi-shop"></i> Toko Online
+<a class="navbar-brand fw-bold" href="/web/Index/index.php">
+      <i class="bi bi-shop"></i> Kitchen Station
     </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
             data-bs-target="#navbarUtama" aria-controls="navbarUtama"
