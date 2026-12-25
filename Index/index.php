@@ -1,11 +1,5 @@
 <?php
-// =====================================================================
-// index.php — halaman HOME / KATALOG PRODUK (halaman publik).
-// Siapa pun bisa melihat daftar produk tanpa login.
-// Tombol "Tambah ke Keranjang" hanya muncul untuk pembeli yang sudah
-// login; pengunjung lain cukup membuka detail produk.
-// Pencarian: ketik kata kunci di kotak search (query-string ?q=...).
-// =====================================================================
+
 // Aset banner produk (hanya dipakai halaman ini).
 $extraCss = '../assets/banner_produk.css';
 $extraJs  = '../assets/banner_produk.js';
@@ -38,12 +32,11 @@ if (!array_key_exists($kategori, $daftarKategori)) {
     $kategori = '';
 }
 
-// ---------------------------------------------------------------------
 // Ambil produk yang aktif. WHERE p.aktif = 1 artinya produk yang
 // dimatikan penjual/admin tidak tampil di katalog.
 // Kalau ada kata kunci, saring nama/deskripsi dengan LIKE.
 // Tanda ? tetap dipakai agar kata kunci tidak bisa menyusup ke SQL.
-// ---------------------------------------------------------------------
+
 $sql = 'SELECT p.*, u.nama AS nama_penjual
           FROM produk p
           JOIN users u ON u.id = p.penjual_id
@@ -82,28 +75,28 @@ $produkSubkategori = array_values(array_filter($produks, static function ($produ
 include __DIR__ . '/../Navbar/header.php';
 ?>
 <!-- ===================== HERO / JUDUL ===================== -->
-<div class="p-3 mb-3 rounded shadow-sm text-center">
-  <h1 class="text-center p-4 mb-3">Selamat Berbelanja di Kitchen Station</h1>
-  <form method="get" class="row g-2 justify-content-center mx-auto" style="max-width: 900px;">
-    <div class="col-md-6">
-      <label class="visually-hidden" for="cariProduk">Cari produk</label>
-      <input class="form-control" id="cariProduk" type="search" name="q" placeholder="Cari nama, deskripsi, atau subkategori..."
-             value="<?= e($q) ?>">
-    </div>
-    <div class="col-md-4">
-      <label class="visually-hidden" for="kategoriProduk">Kategori produk</label>
-      <select class="form-select" id="kategoriProduk" name="kategori">
-        <option value="">Semua kategori</option>
-        <?php foreach ($daftarKategori as $kode => $label): ?>
-          <option value="<?= e($kode) ?>" <?= $kategori === $kode ? 'selected' : '' ?>><?= e($label) ?></option>
-        <?php endforeach; ?>
-      </select>
-    </div>
-    <div class="col-md-2 d-grid">
-      <button class="btn btn-primary" type="submit"><i class="bi bi-search"></i> Cari</button>
-    </div>
-  </form>
-</div>
+  <div class="p-3 mb-3 rounded shadow-sm text-center">
+    <h1 class="text-center p-4 mb-3">Selamat Berbelanja di Kitchen Station</h1>
+    <form method="get" class="row g-2 justify-content-center mx-auto" style="max-width: 900px;">
+      <div class="col-md-6">
+        <label class="visually-hidden" for="cariProduk">Cari produk</label>
+        <input class="form-control" id="cariProduk" type="search" name="q" placeholder="Cari nama, deskripsi, atau subkategori..."
+              value="<?= e($q) ?>">
+      </div>
+      <div class="col-md-4">
+        <label class="visually-hidden" for="kategoriProduk">Kategori produk</label>
+        <select class="form-select" id="kategoriProduk" name="kategori">
+          <option value="">Semua kategori</option>
+          <?php foreach ($daftarKategori as $kode => $label): ?>
+            <option value="<?= e($kode) ?>" <?= $kategori === $kode ? 'selected' : '' ?>><?= e($label) ?></option>
+          <?php endforeach; ?>
+        </select>
+      </div>
+      <div class="col-md-2 d-grid">
+        <button class="btn btn-primary" type="submit"><i class="bi bi-search"></i> Cari</button>
+      </div>
+    </form>
+  </div>
 
 <?php if ($q === '' && $kategori === ''): ?>
   <?php include __DIR__ . '/banner_produk.php'; ?>

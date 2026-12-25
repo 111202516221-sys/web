@@ -12,12 +12,9 @@ $pageTitle = 'Login';
 $error = '';
 $usernameOld = '';
 
-// ---------------------------------------------------------------------
 // Bagian 1: proses form saat tombol "Login" ditekan (method POST).
-// ---------------------------------------------------------------------
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    csrf_check(); // wajib: cek token keamanan form
-
+    csrf_check();
     $username = trim((string)($_POST['username'] ?? ''));
     $password = (string)($_POST['password'] ?? '');
     $usernameOld = $username;
@@ -57,42 +54,42 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 include __DIR__ . '/../Navbar/header.php';
 ?>
 <!-- ===================== FORM LOGIN ===================== -->
-<div class="row justify-content-center">
-  <div class="col-md-5">
-    <div class="card shadow-sm">
-      <div class="card-body p-4">
-        <h3 class="card-title mb-3"><i class="bi bi-box-arrow-in-right"></i> Login</h3>
+  <div class="row justify-content-center">
+    <div class="col-md-5">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <h3 class="card-title mb-3"><i class="bi bi-box-arrow-in-right"></i> Login</h3>
 
-        <?php if ($error): ?>
-          <div class="alert alert-danger"><?= e($error) ?></div>
-        <?php endif; ?>
+          <?php if ($error): ?>
+            <div class="alert alert-danger"><?= e($error) ?></div>
+          <?php endif; ?>
 
-        <form method="post" autocomplete="off">
-          <?= csrf_field() ?>
+          <form method="post" autocomplete="off">
+            <?= csrf_field() ?>
 
-          <div class="mb-3">
-            <label class="form-label" for="username">Username</label>
-            <input class="form-control" id="username" name="username" required
-                   value="<?= e($usernameOld) ?>">
-          </div>
+            <div class="mb-3">
+              <label class="form-label" for="username">Username</label>
+              <input class="form-control" id="username" name="username" required
+                    value="<?= e($usernameOld) ?>">
+            </div>
 
-          <div class="mb-3">
-            <label class="form-label" for="password">Password</label>
-            <input class="form-control" type="password" id="password" name="password" required>
-          </div>
+            <div class="mb-3">
+              <label class="form-label" for="password">Password</label>
+              <input class="form-control" type="password" id="password" name="password" required>
+            </div>
 
-          <button class="btn btn-primary w-100" type="submit">Login</button>
-        </form>
+            <button class="btn btn-primary w-100" type="submit">Login</button>
+          </form>
 
-        <p class="text-center mt-3 mb-0">
-          Belum punya akun? <a href="../Index/register.php">Daftar di sini</a>
-        </p>
+          <p class="text-center mt-3 mb-0">
+            Belum punya akun? <a href="../Index/register.php">Daftar di sini</a>
+          </p>
 
-        <!-- Info akun contoh, hanya untuk mempermudah mencoba aplikasi. -->
-        <hr>
-        
+          <!-- Info akun contoh, hanya untuk mempermudah mencoba aplikasi. -->
+          <hr>
+          
+        </div>
       </div>
     </div>
   </div>
-</div>
 <?php include __DIR__ . '/../Navbar/footer.php'; ?>

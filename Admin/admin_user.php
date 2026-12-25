@@ -6,9 +6,6 @@ require_role(['admin']); // halaman khusus admin
 $pageTitle = 'Kelola User';
 $adminId = (int)$_SESSION['user']['id'];
 
-// ---------------------------------------------------------------------
-// Bagian 1: proses aksi admin (POST), lalu redirect (pola PRG).
-// ---------------------------------------------------------------------
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
       $aksi   = (string)($_POST['aksi'] ?? '');
@@ -90,11 +87,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     redirect('admin_user.php');
 }
 
-// ---------------------------------------------------------------------
-// Bagian 2: daftar user (GET), boleh difilter per role.
-// Kolom jumlah_produk & jumlah_pesanan memakai subquery agar admin
-// langsung tahu akun mana yang masih punya riwayat.
-// ---------------------------------------------------------------------
 $filterRole = trim((string)($_GET['role'] ?? ''));
 if (!in_array($filterRole, ['', 'admin', 'penjual', 'pembeli'], true)) {
     $filterRole = '';
@@ -119,76 +111,76 @@ $users = $stmt->fetchAll();
 include __DIR__ . '/../Navbar/header.php';
 ?>
 <!-- ===================== DAFTAR USER ===================== -->
-<h2 class="mb-3"><i class="bi bi-people"></i> Kelola Penjual &amp; User</h2>
+  <h2 class="mb-3"><i class="bi bi-people"></i> Kelola Penjual &amp; User</h2>
 
 <!-- Tautan filter role -->
-<div class="mb-3">
-  <?php foreach (['' => 'Semua', 'penjual' => 'Penjual', 'pembeli' => 'Pembeli', 'admin' => 'Admin'] as $nilai => $label): ?>
-    <a class="btn btn-sm <?= $filterRole === $nilai ? 'btn-primary' : 'btn-outline-primary' ?>"
-       href="admin_user.php<?= $nilai !== '' ? '?role=' . e($nilai) : '' ?>"><?= e($label) ?></a>
-  <?php endforeach; ?>
-</div>
-
-<div class="card shadow-sm">
-  <div class="card-body">
-    <?php if (!$users): ?>
-      <p class="text-muted mb-0">Tidak ada user pada filter ini.</p>
-    <?php else: ?>
-      <div class="table-responsive">
-        <table class="table align-middle mb-0">
-          <thead>
-            <tr>
-              <th>Nama</th><th>Username</th><th>Email</th><th>Role</th>
-              <th>Produk</th><th>Pesanan</th><th>Status</th><th style="width:250px;">Aksi</th>
-            </tr>
-          </thead>
-          <tbody>
-            <?php foreach ($users as $u): ?>
-              <tr>
-                <td><?= e($u['nama']) ?></td>
-                <td><?= e($u['username']) ?></td>
-                <td><?= e($u['email']) ?></td>
-                <td><span class="badge bg-secondary text-capitalize"><?= e($u['role']) ?></span></td>
-                <td><?= (int)$u['jumlah_produk'] ?></td>
-                <td><?= (int)$u['jumlah_pesanan'] ?></td>
-                <td>
-                  <?= (int)$u['aktif'] === 1
-                      ? '<span class="badge bg-success">Aktif</span>'
-                      : '<span class="badge bg-danger">Nonaktif</span>' ?>
-                </td>
-                <td>
-                  <?php if ((int)$u['id'] === $adminId): ?>
-                    <span class="text-muted small">Akun Anda (admin)</span>
-                  <?php elseif ($u['role'] === 'admin'): ?>
-                    <span class="text-muted small">Admin lain (terkunci)</span>
-                  <?php else: ?>
-                    <div class="d-flex flex-wrap gap-1">
-                      <form method="post">
-                        <?= csrf_field() ?>
-                        <input type="hidden" name="aksi" value="toggle_aktif">
-                        <input type="hidden" name="user_id" value="<?= (int)$u['id'] ?>">
-                        <button class="btn btn-sm btn-outline-warning" type="submit">
-                          <?= (int)$u['aktif'] === 1 ? 'Nonaktifkan' : 'Aktifkan' ?>
-                        </button>
-                      </form>
-                      <form method="post" onsubmit="return confirm('Hapus permanen akun <?= e(addslashes($u['username'])) ?>? Akun yang punya produk/pesanan akan ditolak sistem.');">
-                        <?= csrf_field() ?>
-                        <input type="hidden" name="aksi" value="hapus">
-                        <input type="hidden" name="user_id" value="<?= (int)$u['id'] ?>">
-                        <button class="btn btn-sm btn-outline-danger" type="submit">
-                          <i class="bi bi-trash"></i> Hapus Permanen
-                        </button>
-                      </form>
-                    </div>
-                  <?php endif; ?>
-                </td>
-              </tr>
-            <?php endforeach; ?>
-          </tbody>
-        </table>
-      </div>
-    <?php endif; ?>
+  <div class="mb-3">
+    <?php foreach (['' => 'Semua', 'penjual' => 'Penjual', 'pembeli' => 'Pembeli', 'admin' => 'Admin'] as $nilai => $label): ?>
+      <a class="btn btn-sm <?= $filterRole === $nilai ? 'btn-primary' : 'btn-outline-primary' ?>"
+        href="admin_user.php<?= $nilai !== '' ? '?role=' . e($nilai) : '' ?>"><?= e($label) ?></a>
+    <?php endforeach; ?>
   </div>
-</div>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <?php if (!$users): ?>
+        <p class="text-muted mb-0">Tidak ada user pada filter ini.</p>
+      <?php else: ?>
+        <div class="table-responsive">
+          <table class="table align-middle mb-0">
+            <thead>
+              <tr>
+                <th>Nama</th><th>Username</th><th>Email</th><th>Role</th>
+                <th>Produk</th><th>Pesanan</th><th>Status</th><th style="width:250px;">Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <?php foreach ($users as $u): ?>
+                <tr>
+                  <td><?= e($u['nama']) ?></td>
+                  <td><?= e($u['username']) ?></td>
+                  <td><?= e($u['email']) ?></td>
+                  <td><span class="badge bg-secondary text-capitalize"><?= e($u['role']) ?></span></td>
+                  <td><?= (int)$u['jumlah_produk'] ?></td>
+                  <td><?= (int)$u['jumlah_pesanan'] ?></td>
+                  <td>
+                    <?= (int)$u['aktif'] === 1
+                        ? '<span class="badge bg-success">Aktif</span>'
+                        : '<span class="badge bg-danger">Nonaktif</span>' ?>
+                  </td>
+                  <td>
+                    <?php if ((int)$u['id'] === $adminId): ?>
+                      <span class="text-muted small">Akun Anda (admin)</span>
+                    <?php elseif ($u['role'] === 'admin'): ?>
+                      <span class="text-muted small">Admin lain (terkunci)</span>
+                    <?php else: ?>
+                      <div class="d-flex flex-wrap gap-1">
+                        <form method="post">
+                          <?= csrf_field() ?>
+                          <input type="hidden" name="aksi" value="toggle_aktif">
+                          <input type="hidden" name="user_id" value="<?= (int)$u['id'] ?>">
+                          <button class="btn btn-sm btn-outline-warning" type="submit">
+                            <?= (int)$u['aktif'] === 1 ? 'Nonaktifkan' : 'Aktifkan' ?>
+                          </button>
+                        </form>
+                        <form method="post" onsubmit="return confirm('Hapus permanen akun <?= e(addslashes($u['username'])) ?>? Akun yang punya produk/pesanan akan ditolak sistem.');">
+                          <?= csrf_field() ?>
+                          <input type="hidden" name="aksi" value="hapus">
+                          <input type="hidden" name="user_id" value="<?= (int)$u['id'] ?>">
+                          <button class="btn btn-sm btn-outline-danger" type="submit">
+                            <i class="bi bi-trash"></i> Hapus Permanen
+                          </button>
+                        </form>
+                      </div>
+                    <?php endif; ?>
+                  </td>
+                </tr>
+              <?php endforeach; ?>
+            </tbody>
+          </table>
+        </div>
+      <?php endif; ?>
+    </div>
+  </div>
 
 <?php include __DIR__ . '/../Navbar/footer.php'; ?>

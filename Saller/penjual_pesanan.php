@@ -1,17 +1,4 @@
 <?php
-// =====================================================================
-// penjual_pesanan.php — halaman PESANAN MASUK untuk penjual.
-// Ini halaman utama penjual setelah login (lihat dashboard.php).
-// Alur status yang ditangani penjual:
-//   menunggu_pengiriman --(Terima & Siapkan)--> disiapkan
-//   disiapkan           --(Kirim + nomor resi)--> dikirim
-//   menunggu/disiapkan  --(Batalkan)--> dibatalkan (stok dikembalikan)
-// SEMUA query dibatasi WHERE penjual_id = ? milik penjual yang login,
-// jadi penjual hanya melihat & mengubah pesanannya sendiri.
-// Setiap UPDATE juga memakai syarat status lama (WHERE status = ...)
-// supaya pesanan tidak bisa "dilompati" statusnya. Contohnya tombol
-// kirim hanya jalan bila status sekarang benar-benar "disiapkan".
-// =====================================================================
 require_once __DIR__ . '/../Koneksi/koneksi.php';
 require_once __DIR__ . '/../functions.php';
 
@@ -19,9 +6,6 @@ require_role(['penjual']); // halaman khusus penjual
 $pageTitle = 'Pesanan Masuk';
 $penjualId = (int)$_SESSION['user']['id'];
 
-// ---------------------------------------------------------------------
-// Bagian 1: proses aksi penjual (POST), lalu redirect (pola PRG).
-// ---------------------------------------------------------------------
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
     $aksi      = (string)($_POST['aksi'] ?? '');
@@ -95,10 +79,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     redirect('penjual_pesanan.php');
 }
 
-// ---------------------------------------------------------------------
-// Bagian 2: tampilkan pesanan masuk (GET).
-// Boleh disaring berdasarkan status lewat dropdown (?status=...).
-// ---------------------------------------------------------------------
 $statusFilter = trim((string)($_GET['status'] ?? ''));
 $statusValid = ['', 'menunggu_pengiriman', 'disiapkan', 'dikirim', 'selesai', 'pembayaran_gagal', 'menunggu_pembayaran', 'dibatalkan'];
 if (!in_array($statusFilter, $statusValid, true)) {
@@ -120,34 +100,34 @@ $stmt->execute($params);
 $pesanans = $stmt->fetchAll();
 
 // Isi barang tiap pesanan (query per pesanan; cukup untuk skala kecil).
-$stmtItem = $pdo->prepare('SELECT * FROM pesanan_item WHERE pesanan_id = ?');
-$itemsPerPesanan = [];
-foreach ($pesanans as $pesanan) {
-    $stmtItem->execute([(int)$pesanan['id']]);
-    $itemsPerPesanan[(int)$pesanan['id']] = $stmtItem->fetchAll();
-}
+  $stmtItem = $pdo->prepare('SELECT * FROM pesanan_item WHERE pesanan_id = ?');
+  $itemsPerPesanan = [];
+  foreach ($pesanans as $pesanan) {
+      $stmtItem->execute([(int)$pesanan['id']]);
+      $itemsPerPesanan[(int)$pesanan['id']] = $stmtItem->fetchAll();
+  }
 
 include __DIR__ . '/../Navbar/header.php';
 ?>
 <!-- ===================== PESANAN MASUK ===================== -->
-<h2 class="mb-3"><i class="bi bi-inbox"></i> Pesanan Masuk</h2>
+  <h2 class="mb-3"><i class="bi bi-inbox"></i> Pesanan Masuk</h2>
 
-<!-- Form filter status: method GET agar pilihan tampil di URL -->
-<form method="get" class="row g-2 mb-3" style="max-width:420px;">
-  <div class="col-auto">
-    <select class="form-select" name="status">
-      <option value="">Semua Status</option>
-      <?php foreach (['menunggu_pengiriman','disiapkan','dikirim','selesai','dibatalkan'] as $s): ?>
-        <option value="<?= e($s) ?>" <?= $statusFilter === $s ? 'selected' : '' ?>>
-          <?= e(status_label($s)['label']) ?>
-        </option>
-      <?php endforeach; ?>
-    </select>
-  </div>
-  <div class="col-auto">
-    <button class="btn btn-outline-primary" type="submit">Filter</button>
-  </div>
-</form>
+  <!-- Form filter status: method GET agar pilihan tampil di URL -->
+    <form method="get" class="row g-2 mb-3" style="max-width:420px;">
+      <div class="col-auto">
+        <select class="form-select" name="status">
+          <option value="">Semua Status</option>
+          <?php foreach (['menunggu_pengiriman','disiapkan','dikirim','selesai','dibatalkan'] as $s): ?>
+            <option value="<?= e($s) ?>" <?= $statusFilter === $s ? 'selected' : '' ?>>
+              <?= e(status_label($s)['label']) ?>
+            </option>
+          <?php endforeach; ?>
+        </select>
+      </div>
+      <div class="col-auto">
+        <button class="btn btn-outline-primary" type="submit">Filter</button>
+      </div>
+    </form>
 
 <?php if (!$pesanans): ?>
   <div class="alert alert-warning text-center">

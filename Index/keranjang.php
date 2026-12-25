@@ -1,24 +1,12 @@
 <?php
-// =====================================================================
-// keranjang.php — halaman KERANJANG milik pembeli yang login.
-// Semua perubahan keranjang lewat file ini (method POST):
-//   aksi=tambah : tambah produk (dari Home / detail produk)
-//   aksi=ubah   : ganti jumlah satu baris keranjang
-//   aksi=hapus  : buang satu baris keranjang
-// Setelah setiap POST kita redirect ke halaman ini lagi
-// (pola PRG: Post-Redirect-Get) supaya refresh halaman tidak
-// mengirim data yang sama dua kali.
-// =====================================================================
 require_once __DIR__ . '/../Koneksi/koneksi.php';
 require_once __DIR__ . '/../functions.php';
 
 require_role(['pembeli']); // halaman khusus pembeli
 $pageTitle = 'Keranjang';
 $pembeliId = (int)$_SESSION['user']['id'];
-
-// ---------------------------------------------------------------------
-// Bagian 1: proses SEMUA aksi POST, lalu redirect (pola PRG).
-// ---------------------------------------------------------------------
+-
+// Bagian 1: proses SEMUA aksi POST, lalu redirect.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
     $aksi = (string)($_POST['aksi'] ?? '');
@@ -98,31 +86,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     redirect('keranjang.php'); // selesai POST -> kembali ke tampilan
 }
 
-// ---------------------------------------------------------------------
-// Bagian 2: tampilkan isi keranjang (untuk request GET).
+// Bagian 2: tampilkan isi keranjang.
 // Urutkan per penjual karena saat checkout pesanan dipecah per penjual.
-// ---------------------------------------------------------------------
-$stmt = $pdo->prepare(
-    'SELECT k.id AS keranjang_id, k.jumlah, k.produk_id,
-            p.nama, p.harga, p.stok, p.gambar, u.nama AS nama_penjual
-       FROM keranjang k
-       JOIN produk p ON p.id = k.produk_id
-       JOIN users u  ON u.id = p.penjual_id
-      WHERE k.pembeli_id = ?
-      ORDER BY p.penjual_id, p.nama'
-);
-$stmt->execute([$pembeliId]);
-$items = $stmt->fetchAll();
 
-$total = 0;
-foreach ($items as $item) {
-    $total += (int)$item['harga'] * (int)$item['jumlah'];
-}
+  $stmt = $pdo->prepare(
+      'SELECT k.id AS keranjang_id, k.jumlah, k.produk_id,
+              p.nama, p.harga, p.stok, p.gambar, u.nama AS nama_penjual
+        FROM keranjang k
+        JOIN produk p ON p.id = k.produk_id
+        JOIN users u  ON u.id = p.penjual_id
+        WHERE k.pembeli_id = ?
+        ORDER BY p.penjual_id, p.nama'
+  );
+  $stmt->execute([$pembeliId]);
+  $items = $stmt->fetchAll();
 
-include __DIR__ . '/../Navbar/header.php';
+  $total = 0;
+  foreach ($items as $item) {
+      $total += (int)$item['harga'] * (int)$item['jumlah'];
+  }
+
+  include __DIR__ . '/../Navbar/header.php';
 ?>
 <!-- ===================== ISI KERANJANG ===================== -->
-<h2 class="mb-3"><i class="bi bi-cart"></i> Keranjang Saya</h2>
+  <h2 class="mb-3"><i class="bi bi-cart"></i> Keranjang Saya</h2>
 
 <?php if (!$items): ?>
   <div class="alert alert-warning text-center">

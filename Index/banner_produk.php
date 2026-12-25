@@ -1,17 +1,4 @@
 <?php
-// =====================================================================
-// banner_produk.php — banner gambar produk untuk halaman depan.
-//
-// Data diambil dari tabel produk, dengan filter:
-//   - aktif = 1          : produk yang dimatikan penjual/admin tidak muncul
-//   - stok > 0           : produk habis tidak muncul
-//   - gambar tidak kosong: produk tanpa foto tidak muncul
-//
-// Jadi data uji atau produk "samsek" yang belum punya foto (atau
-// sudah nonaktif) tidak akan ikut tampil. Kalau ada nama produk
-// tertentu yang mau dikecualikan, tambahkan kondisi AND p.nama <> '...'
-// di query ini.
-// =====================================================================
 
 $banners = $pdo->query(
     "SELECT p.id, p.nama, p.gambar

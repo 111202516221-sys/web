@@ -5,12 +5,9 @@ require_once __DIR__ . '/../functions.php';
 require_role(['admin']); // halaman khusus admin
 $pageTitle = 'Semua Pesanan';
 
-// Status yang artinya uang SUDAH masuk (stok sudah dikurangi saat itu).
+// Status  uang SUDAH masuk (stok sudah dikurangi saat itu).
 $statusSudahDibayar = ['menunggu_pengiriman', 'disiapkan', 'dikirim', 'selesai'];
 
-// ---------------------------------------------------------------------
-// Bagian 1: proses aksi admin (POST), lalu redirect (pola PRG).
-// ---------------------------------------------------------------------
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
     $aksi      = (string)($_POST['aksi'] ?? '');
@@ -77,9 +74,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     redirect('admin_pesanan.php');
 }
 
-// ---------------------------------------------------------------------
-// Bagian 2: daftar semua pesanan (GET), boleh difilter status.
-// ---------------------------------------------------------------------
 $statusFilter = trim((string)($_GET['status'] ?? ''));
 $statusValid = ['', 'menunggu_pembayaran', 'pembayaran_gagal', 'menunggu_pengiriman',
                 'disiapkan', 'dikirim', 'selesai', 'dibatalkan'];
@@ -115,26 +109,26 @@ include __DIR__ . '/../Navbar/header.php';
 <!-- ===================== SEMUA PESANAN ===================== -->
 <h2 class="mb-3"><i class="bi bi-receipt"></i> Semua Pesanan</h2>
 
-<form method="get" class="row g-2 mb-3" style="max-width:420px;">
-  <div class="col-auto">
-    <select class="form-select" name="status">
-      <option value="">Semua Status</option>
-      <?php foreach (array_slice($statusValid, 1) as $s): ?>
-        <option value="<?= e($s) ?>" <?= $statusFilter === $s ? 'selected' : '' ?>>
-          <?= e(status_label($s)['label']) ?>
-        </option>
-      <?php endforeach; ?>
-    </select>
-  </div>
-  <div class="col-auto">
-    <button class="btn btn-outline-primary" type="submit">Filter</button>
-  </div>
-</form>
+  <form method="get" class="row g-2 mb-3" style="max-width:420px;">
+    <div class="col-auto">
+      <select class="form-select" name="status">
+        <option value="">Semua Status</option>
+        <?php foreach (array_slice($statusValid, 1) as $s): ?>
+          <option value="<?= e($s) ?>" <?= $statusFilter === $s ? 'selected' : '' ?>>
+            <?= e(status_label($s)['label']) ?>
+          </option>
+        <?php endforeach; ?>
+      </select>
+    </div>
+    <div class="col-auto">
+      <button class="btn btn-outline-primary" type="submit">Filter</button>
+    </div>
+  </form>
 
 <?php if (!$pesanans): ?>
-  <div class="alert alert-warning text-center">
-    Belum ada pesanan<?= $statusFilter !== '' ? ' dengan status ini' : '' ?>.
-  </div>
+    <div class="alert alert-warning text-center">
+      Belum ada pesanan<?= $statusFilter !== '' ? ' dengan status ini' : '' ?>.
+    </div>
 <?php else: ?>
   <?php foreach ($pesanans as $pesanan): ?>
     <?php $label = status_label($pesanan['status']); ?>

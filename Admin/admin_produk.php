@@ -5,9 +5,6 @@ require_once __DIR__ . '/../functions.php';
 require_role(['admin']); // halaman khusus admin
 $pageTitle = 'Semua Produk';
 
-// ---------------------------------------------------------------------
-// Bagian 1: proses aksi admin (POST), lalu redirect (pola PRG).
-// ---------------------------------------------------------------------
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
     $aksi     = (string)($_POST['aksi'] ?? '');
@@ -40,9 +37,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     redirect('admin_produk.php');
 }
 
-// ---------------------------------------------------------------------
-// Bagian 2: daftar semua produk (GET), boleh dicari dengan ?q=...
-// ---------------------------------------------------------------------
 $q = trim((string)($_GET['q'] ?? ''));
 
 $sql = 'SELECT p.*, u.nama AS nama_penjual, u.aktif AS penjual_aktif
@@ -62,15 +56,15 @@ $produks = $stmt->fetchAll();
 include __DIR__ . '/../Navbar/header.php';
 ?>
 <!-- ===================== SEMUA PRODUK ===================== -->
-<h2 class="mb-3"><i class="bi bi-box-seam"></i> Semua Produk</h2>
+  <h2 class="mb-3"><i class="bi bi-box-seam"></i> Semua Produk</h2>
 
-<form method="get" class="d-flex mb-3" style="max-width:420px;">
-  <div class="input-group">
-    <input class="form-control" type="search" name="q" placeholder="Cari produk..."
-           value="<?= e($q) ?>">
-    <button class="btn btn-primary" type="submit"><i class="bi bi-search"></i> Cari</button>
-  </div>
-</form>
+  <form method="get" class="d-flex mb-3" style="max-width:420px;">
+    <div class="input-group">
+      <input class="form-control" type="search" name="q" placeholder="Cari produk..."
+            value="<?= e($q) ?>">
+      <button class="btn btn-primary" type="submit"><i class="bi bi-search"></i> Cari</button>
+    </div>
+  </form>
 
 <div class="card shadow-sm">
   <div class="card-body">

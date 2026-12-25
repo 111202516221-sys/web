@@ -1,9 +1,5 @@
 <?php
-// =====================================================================
-// footer.php — bagian BAWAH semua halaman.
-// Halaman lain meng-include file ini paling akhir:
-//     include __DIR__ . '/footer.php';
-// =====================================================================
+
 ?>
 </main>
 

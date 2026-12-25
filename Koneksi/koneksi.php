@@ -18,7 +18,7 @@ try {
     ]);
 } catch (PDOException $e) {
     // Jangan tampilkan detail error asli ke pengunjung (bisa membocorkan
-    // nama database/user). Untuk belajar, pesan ini cukup memberi petunjuk.
+    // nama database/user).
     die('Koneksi database gagal. Pastikan MySQL (XAMPP) menyala dan database '
         . 'toko_online sudah di-import dari file database.sql.');
 }

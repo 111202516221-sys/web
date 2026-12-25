@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__ . '/../functions.php'; // fungsi ini sekaligus menjalankan session_start()
+require_once __DIR__ . '/../functions.php'; 
 
 // Kosongkan lalu hancurkan session (user dianggap belum login lagi).
 $_SESSION = [];

@@ -1,21 +1,5 @@
 <?php
-// =====================================================================
-// pembayaran.php — halaman BAYAR satu pesanan (?id=123).
-// ---------------------------------------------------------------------
-// PENTING: pembayaran di project ini masih SIMULASI (buatan sendiri),
-// bukan payment gateway asli (Midtrans/Xendit/dll). Aturannya dibuat
-// sederhana supaya alur "gagal" dan "berhasil" bisa dicoba:
-//   - Transfer Bank / E-Wallet  -> pembayaran BERHASIL
-//   - Kartu Uji Gagal           -> pembayaran GAGAL (selalu)
-// Hasilnya:
-//   BERHASIL -> status pesanan jadi "menunggu_pengiriman",
-//               stok produk dikurangi, pembeli menunggu penjual kirim.
-//   GAGAL    -> status pesanan jadi "pembayaran_gagal", tampilkan
-//               peringatan, pembeli boleh menekan tombol bayar lagi.
-// Setiap percobaan dicatat ke tabel pembayaran (riwayat bayar).
-// Kalau nanti mau pakai gateway asli, ganti isi "Bagian 1" di bawah
-// dengan memanggil API gateway; sisanya (status & stok) tetap sama.
-// =====================================================================
+
 require_once __DIR__ . '/../Koneksi/koneksi.php';
 require_once __DIR__ . '/../functions.php';
 
@@ -30,11 +14,10 @@ $metodes = [
     'kartu_gagal'   => 'Kartu Uji Gagal (simulasi gagal)',
 ];
 
-// ---------------------------------------------------------------------
 // Ambil pesanan dari URL. Wajib milik pembeli yang login:
 // WHERE pembeli_id = ? membuat orang lain tidak bisa membayar /
 // melihat pesanan orang lain hanya dengan menebak nomor pesanan.
-// ---------------------------------------------------------------------
+
 $pesananId = (int)($_GET['id'] ?? 0);
 if ($pesananId <= 0) {
     flash('warning', 'Pesanan tidak ditemukan.');
@@ -62,9 +45,8 @@ $items = $stmtItem->fetchAll();
 // Pesanan hanya bisa dibayar kalau statusnya masih bisa dibayar.
 $bisaDibayar = in_array($pesanan['status'], ['menunggu_pembayaran', 'pembayaran_gagal'], true);
 
-// ---------------------------------------------------------------------
 // Bagian 1: proses pembayaran (POST). Semua dalam satu transaction.
-// ---------------------------------------------------------------------
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
 
@@ -154,75 +136,75 @@ include __DIR__ . '/../Navbar/header.php';
 $labelStatus = status_label($pesanan['status']);
 ?>
 <!-- ===================== HALAMAN BAYAR ===================== -->
-<h2 class="mb-3"><i class="bi bi-credit-card"></i> Pembayaran Pesanan #<?= (int)$pesanan['id'] ?></h2>
+  <h2 class="mb-3"><i class="bi bi-credit-card"></i> Pembayaran Pesanan #<?= (int)$pesanan['id'] ?></h2>
 
-<div class="row">
-  <div class="col-md-7">
-    <div class="card shadow-sm mb-3">
-      <div class="card-body">
-        <h5 class="card-title">Rincian Pesanan</h5>
-        <p class="mb-1">Penjual: <strong><?= e($pesanan['nama_penjual']) ?></strong></p>
-        <p class="mb-1">
-          Status:
-          <span class="badge <?= e($labelStatus['class']) ?>"><?= e($labelStatus['label']) ?></span>
-        </p>
-        <p class="text-muted small">Alamat: <?= e($pesanan['alamat']) ?></p>
+  <div class="row">
+    <div class="col-md-7">
+      <div class="card shadow-sm mb-3">
+        <div class="card-body">
+          <h5 class="card-title">Rincian Pesanan</h5>
+          <p class="mb-1">Penjual: <strong><?= e($pesanan['nama_penjual']) ?></strong></p>
+          <p class="mb-1">
+            Status:
+            <span class="badge <?= e($labelStatus['class']) ?>"><?= e($labelStatus['label']) ?></span>
+          </p>
+          <p class="text-muted small">Alamat: <?= e($pesanan['alamat']) ?></p>
 
-        <ul class="list-group list-group-flush">
-          <?php foreach ($items as $item): ?>
-            <li class="list-group-item d-flex justify-content-between">
-              <span><?= e($item['nama_produk']) ?> × <?= (int)$item['jumlah'] ?></span>
-              <strong><?= rupiah((int)$item['subtotal']) ?></strong>
-            </li>
-          <?php endforeach; ?>
-        </ul>
-        <p class="text-end fw-bold mt-2 mb-0">Total bayar: <?= rupiah((int)$pesanan['total']) ?></p>
-      </div>
-    </div>
-  </div>
-
-  <div class="col-md-5">
-    <div class="card shadow-sm">
-      <div class="card-body">
-        <h5 class="card-title">Pilih Metode Pembayaran</h5>
-
-        <?php if (!$bisaDibayar): ?>
-          <div class="alert alert-info mb-0">
-            Pesanan ini tidak bisa dibayar lagi karena statusnya
-            "<strong><?= e($labelStatus['label']) ?></strong>".
-            <br><a class="alert-link" href="../Saller/pesanan_saya.php">Kembali ke Pesanan Saya</a>
-          </div>
-        <?php else: ?>
-          <?php if ($pesanan['status'] === 'pembayaran_gagal'): ?>
-            <div class="alert alert-danger">
-              Percobaan pembayaran terakhir gagal. Silakan coba metode lain.
-            </div>
-          <?php endif; ?>
-
-          <form method="post">
-            <?= csrf_field() ?>
-            <?php foreach ($metodes as $kunci => $namaMetode): ?>
-              <div class="form-check mb-2">
-                <input class="form-check-input" type="radio" name="metode"
-                       id="metode_<?= e($kunci) ?>" value="<?= e($kunci) ?>"
-                       <?= $kunci === 'transfer_bank' ? 'checked' : '' ?>>
-                <label class="form-check-label" for="metode_<?= e($kunci) ?>">
-                  <?= e($namaMetode) ?>
-                </label>
-              </div>
+          <ul class="list-group list-group-flush">
+            <?php foreach ($items as $item): ?>
+              <li class="list-group-item d-flex justify-content-between">
+                <span><?= e($item['nama_produk']) ?> × <?= (int)$item['jumlah'] ?></span>
+                <strong><?= rupiah((int)$item['subtotal']) ?></strong>
+              </li>
             <?php endforeach; ?>
+          </ul>
+          <p class="text-end fw-bold mt-2 mb-0">Total bayar: <?= rupiah((int)$pesanan['total']) ?></p>
+        </div>
+      </div>
+    </div>
 
-            <button class="btn btn-success w-100 mt-2" type="submit">
-              <i class="bi bi-lock"></i> Bayar <?= rupiah((int)$pesanan['total']) ?>
-            </button>
-            <p class="small text-muted mt-2 mb-0">
-              Ini simulasi: tidak ada uang asli yang berpindah.
-            </p>
-          </form>
-        <?php endif; ?>
+    <div class="col-md-5">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Pilih Metode Pembayaran</h5>
+
+          <?php if (!$bisaDibayar): ?>
+            <div class="alert alert-info mb-0">
+              Pesanan ini tidak bisa dibayar lagi karena statusnya
+              "<strong><?= e($labelStatus['label']) ?></strong>".
+              <br><a class="alert-link" href="../Saller/pesanan_saya.php">Kembali ke Pesanan Saya</a>
+            </div>
+          <?php else: ?>
+            <?php if ($pesanan['status'] === 'pembayaran_gagal'): ?>
+              <div class="alert alert-danger">
+                Percobaan pembayaran terakhir gagal. Silakan coba metode lain.
+              </div>
+            <?php endif; ?>
+
+            <form method="post">
+              <?= csrf_field() ?>
+              <?php foreach ($metodes as $kunci => $namaMetode): ?>
+                <div class="form-check mb-2">
+                  <input class="form-check-input" type="radio" name="metode"
+                        id="metode_<?= e($kunci) ?>" value="<?= e($kunci) ?>"
+                        <?= $kunci === 'transfer_bank' ? 'checked' : '' ?>>
+                  <label class="form-check-label" for="metode_<?= e($kunci) ?>">
+                    <?= e($namaMetode) ?>
+                  </label>
+                </div>
+              <?php endforeach; ?>
+
+              <button class="btn btn-success w-100 mt-2" type="submit">
+                <i class="bi bi-lock"></i> Bayar <?= rupiah((int)$pesanan['total']) ?>
+              </button>
+              <p class="small text-muted mt-2 mb-0">
+                Ini simulasi: tidak ada uang asli yang berpindah.
+              </p>
+            </form>
+          <?php endif; ?>
+        </div>
       </div>
     </div>
   </div>
-</div>
 
 <?php include __DIR__ . '/../Navbar/footer.php'; ?>
