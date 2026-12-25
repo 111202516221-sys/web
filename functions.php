@@ -1,9 +1,23 @@
 <?php
 
+function app_base_path(): string{
+    $script = str_replace('\\', '/', (string)($_SERVER['SCRIPT_NAME'] ?? ''));
+    $base = str_replace('\\', '/', dirname(dirname($script)));
+    return $base === '.' || $base === '/' ? '' : rtrim($base, '/');
+}
+
 // ---------------------------------------------------------------------
 // Session: login disimpan di session. session_start() hanya boleh
 // dipanggil sekali dan harus sebelum ada output HTML apa pun.
     if (session_status() === PHP_SESSION_NONE) {
+        ini_set('session.use_strict_mode', '1');
+        session_set_cookie_params([
+            'lifetime' => 0,
+            'path' => app_base_path() . '/',
+            'secure' => !empty($_SERVER['HTTPS']) && strtolower((string)$_SERVER['HTTPS']) !== 'off',
+            'httponly' => true,
+            'samesite' => 'Lax',
+        ]);
         session_start();
     }
 
@@ -17,9 +31,7 @@
 
 // URL aplikasi otomatis menyesuaikan lokasi instalasi:
     function app_url(string $path): string{
-        $script = str_replace('\\', '/', (string)($_SERVER['SCRIPT_NAME'] ?? ''));
-        $base = (str_starts_with($script, '/web/')) ? '/web' : '';
-        return $base . '/' . ltrim($path, '/');
+        return app_base_path() . '/' . ltrim($path, '/');
     }
 
     function kategori_produk(): array{

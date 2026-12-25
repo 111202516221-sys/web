@@ -5,7 +5,7 @@ require_once __DIR__ . '/../functions.php';
 require_role(['pembeli']); // halaman khusus pembeli
 $pageTitle = 'Keranjang';
 $pembeliId = (int)$_SESSION['user']['id'];
--
+
 // Bagian 1: proses SEMUA aksi POST, lalu redirect.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
