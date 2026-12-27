@@ -1,5 +1,5 @@
 <?php
-$pageTitle = $pageTitle ?? 'Toko Online';
+$pageTitle = $pageTitle ?? 'Kitchen Station';
 $user = current_user();
 
 // Badge angka keranjang hanya relevan untuk pembeli yang login.
@@ -13,7 +13,7 @@ $user = current_user();
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= e($pageTitle) ?> — Toko Online</title>
+    <title><?= e($pageTitle) ?> — Kitchen Station</title>
     <script src="<?= e(app_url('assets/theme.js')) ?>"></script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">

@@ -1,22 +1,9 @@
--- =====================================================================
--- DATABASE TOKO ONLINE (pengganti total Daily Journal)
--- Cara pakai: buka phpMyAdmin -> tab "Import" -> pilih file ini -> Go.
--- PERINGATAN: baris DROP di bawah akan MENGHAPUS database toko_online
--- lama jika ada. Itu disengaja agar import bisa diulang dari awal.
--- =====================================================================
+
 
 DROP DATABASE IF EXISTS toko_online;
 CREATE DATABASE toko_online CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE toko_online;
 
--- ---------------------------------------------------------------------
--- Tabel users: semua akun. Bedanya hanya di kolom role.
--- role = 'admin'   : kelola semua user & produk, lihat semua pesanan
--- role = 'penjual' : jual produk, terima/siapkan/kirim pesanan
--- role = 'pembeli' : beli produk, checkout, bayar, terima barang
--- Password TIDAK disimpan asli, tapi hasil password_hash() di PHP.
--- aktif = 0 artinya akun dinonaktifkan admin (tidak bisa login).
--- ---------------------------------------------------------------------
 CREATE TABLE users (
   id            INT UNSIGNED NOT NULL AUTO_INCREMENT,
   nama          VARCHAR(100) NOT NULL,
@@ -31,11 +18,6 @@ CREATE TABLE users (
   UNIQUE KEY uq_email (email)
 ) ENGINE=InnoDB;
 
--- ---------------------------------------------------------------------
--- Tabel produk: barang yang dijual. penjual_id = pemilik produk.
--- RESTRICT artinya database menolak menghapus penjual yang masih
--- punya produk. Jadi akun penjual tidak bisa hilang sembarangan.
--- ---------------------------------------------------------------------
 CREATE TABLE produk (
   id          INT UNSIGNED NOT NULL AUTO_INCREMENT,
   penjual_id  INT UNSIGNED NOT NULL,
@@ -54,11 +36,6 @@ CREATE TABLE produk (
     REFERENCES users (id) ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB;
 
--- ---------------------------------------------------------------------
--- Tabel keranjang: barang yang baru dimasukkan pembeli.
--- Satu pembeli + satu produk hanya boleh 1 baris (UNIQUE).
--- Kalau produk dihapus, baris keranjang ikut hilang (CASCADE).
--- ---------------------------------------------------------------------
 CREATE TABLE keranjang (
   id         INT UNSIGNED NOT NULL AUTO_INCREMENT,
   pembeli_id INT UNSIGNED NOT NULL,
@@ -72,18 +49,6 @@ CREATE TABLE keranjang (
     REFERENCES produk (id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- ---------------------------------------------------------------------
--- Tabel pesanan: SATU pesanan = punya SATU pembeli dan SATU penjual.
--- Makanya saat checkout, isi keranjang dipecah per penjual.
--- Alur status (status):
---   menunggu_pembayaran -> baru checkout, belum bayar
---   pembayaran_gagal    -> bayar gagal, pembeli boleh coba lagi
---   menunggu_pengiriman -> bayar berhasil, menunggu penjual
---   disiapkan           -> penjual sedang menyiapkan barang
---   dikirim             -> penjual sudah mengirim (ada nomor_resi)
---   selesai             -> pembeli sudah menerima barang
---   dibatalkan          -> dibatalkan pembeli/penjual/admin
--- ---------------------------------------------------------------------
 CREATE TABLE pesanan (
   id                INT UNSIGNED NOT NULL AUTO_INCREMENT,
   pembeli_id        INT UNSIGNED NOT NULL,
@@ -109,13 +74,7 @@ CREATE TABLE pesanan (
     REFERENCES users (id) ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
--- ---------------------------------------------------------------------
--- Tabel pesanan_item: isi barang di dalam satu pesanan.
--- nama_produk & harga disimpan salinannya (snapshot). Jadi walau
--- harga produk berubah nanti, pesanan lama tetap tampil harga yang
--- benar saat itu. produk_id boleh NULL (SET NULL) kalau produknya
--- nanti dihapus admin.
--- ---------------------------------------------------------------------
+
 CREATE TABLE pesanan_item (
   id          INT UNSIGNED NOT NULL AUTO_INCREMENT,
   pesanan_id  INT UNSIGNED NOT NULL,
@@ -132,12 +91,6 @@ CREATE TABLE pesanan_item (
     REFERENCES produk (id) ON DELETE SET NULL
 ) ENGINE=InnoDB;
 
--- ---------------------------------------------------------------------
--- Tabel pembayaran: riwayat percobaan bayar (boleh lebih dari satu
--- untuk satu pesanan, misalnya gagal dulu lalu berhasil).
--- CATATAN: di project ini pembayaran masih SIMULASI (tombol).
--- Kalau nanti mau pakai payment gateway, bagian inilah yang diganti.
--- ---------------------------------------------------------------------
 CREATE TABLE pembayaran (
   id         INT UNSIGNED NOT NULL AUTO_INCREMENT,
   pesanan_id INT UNSIGNED NOT NULL,
@@ -152,13 +105,6 @@ CREATE TABLE pembayaran (
     REFERENCES pesanan (id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- =====================================================================
--- DATA CONTOH (akun & produk awal supaya langsung bisa dicoba)
--- Password asli ditulis di komentar; yang disimpan di DB adalah hash.
---   admin   -> username: admin   / password: admin123
---   penjual -> username: penjual / password: penjual123
---   pembeli -> username: pembeli / password: pembeli123
--- =====================================================================
 INSERT INTO users (id, nama, username, email, password_hash, role) VALUES
 (1, 'Admin Toko',   'admin',   'admin@toko.local',
  '$2y$12$DBFnv1yNBXDgHWwH2TjXqeB/rwBCGUEmTNjjZBT6EdipkuvgHyoGu', 'admin'),
