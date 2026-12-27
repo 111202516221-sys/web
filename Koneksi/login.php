@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($user && password_verify($password, $user['password_hash'])) {
         if ((int)$user['aktif'] !== 1) {
             // Akun dimatikan admin (kolom aktif = 0). Tidak boleh masuk.
-            $error = 'Akun ini dinonaktifkan. Hubungi admin toko.';
+            $error = 'Akun ini dinonaktifkan. Hubungi admin Kitchen Station.';
         } else {
             // Ganti ID session (cegah session fixation), lalu simpan
             // identitas user yang dipakai semua halaman setelah login.
