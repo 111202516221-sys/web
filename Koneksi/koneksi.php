@@ -1,6 +1,6 @@
 <?php
 $host = 'localhost';
-$port = '3307';              // port [mysqld] di my.ini XAMPP komputer ini
+$port = '3306';              // port [mysqld] di my.ini XAMPP komputer ini
 $user = 'root';              // user bawaan XAMPP
 $pass = '';                  // password bawaan XAMPP biasanya kosong
 $db   = 'toko_online';       // nama database dari file database.sql
